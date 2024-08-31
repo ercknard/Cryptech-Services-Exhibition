@@ -35,8 +35,8 @@ const ThemeLayout: React.FC<LayoutProps> = ({ children }) => {
     <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
       <CssBaseline />
       <GradientBox
-        className={`absolute right-4 top-4 p-2 rounded-lg ${
-          isDarkMode ? "border-2 border-[#00b6ff]" : "border-2 border-[#0070ff]"
+        className={`absolute right-4 top-4 p-2 rounded-lg z-20 ${
+          isDarkMode ? "border-2 border-[#00b6ff]" : "border-2 border-[#00aafa]"
         }`}
       >
         {/* {isDarkMode ? "Dark " : "Light"} mode */}

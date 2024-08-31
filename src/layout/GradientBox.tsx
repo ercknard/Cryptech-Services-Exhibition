@@ -5,7 +5,7 @@ import { BoxProps } from "@mui/material";
 const GradientBox = styled(Box)<BoxProps>(({ theme }) => ({
   background:
     theme.palette.mode === "dark"
-      ? "linear-gradient(to right, #121212, #333333)" // Dark mode gradient
+      ? "linear-gradient(to right, #0f1214, #0d171e)" // Dark mode gradient
       : "linear-gradient(to right, #ffffff, #f0f0f0)", // Light mode
   boxShadow:
     theme.palette.mode === "dark"

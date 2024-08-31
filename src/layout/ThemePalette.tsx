@@ -1,4 +1,6 @@
 import { createTheme } from "@mui/material/styles";
+import "@fontsource/squada-one"; // Defaults to weight 400
+import "@fontsource/squada-one/400.css"; // Specify weight
 
 export const lightTheme = createTheme({
   palette: {
@@ -15,6 +17,12 @@ export const lightTheme = createTheme({
       secondary: "#404960",
     },
   },
+  typography: {
+    h6: {
+      fontFamily: "'Squada One', sans-serif",
+      fontSize: "4rem",
+    },
+  },
 });
 
 export const darkTheme = createTheme({
@@ -24,12 +32,18 @@ export const darkTheme = createTheme({
       main: "#90caf9",
     },
     background: {
-      default: "#0f1214",
-      paper: "#0d171e",
+      default: "#12192b",
+      paper: "#0b1426",
     },
     text: {
       primary: "#edeef0",
       secondary: "#404960",
+    },
+  },
+  typography: {
+    h6: {
+      fontFamily: "'Squada One', sans-serif",
+      fontSize: "4rem",
     },
   },
 });
