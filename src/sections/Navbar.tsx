@@ -74,7 +74,7 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
                           : isDarkMode
                           ? "hover:bg-gray-700 hover:text-white"
                           : "hover:bg-gray-200 hover:text-gray-900",
-                        "rounded-md px-3 py-2 text-base font-medium"
+                        "rounded-md px-3 py-2 text-sm font-medium"
                       )}
                     >
                       {item.name}
