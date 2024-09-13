@@ -22,17 +22,27 @@ export default function HeroSwipper() {
       <Swiper
         pagination={true}
         modules={[Autoplay, Pagination]}
-        className="mySwiper"
+        className="mySwiper !w-[50vw]"
         autoplay={{
           delay: 2500,
           disableOnInteraction: false,
         }}
       >
         <SwiperSlide className="w-4">
-          <Image src="/images/BG-B2.webp" alt="" width={3620} height={2036} />
+          <Image
+            src="/images/bg-main-cryptech-low1.webp"
+            alt=""
+            width={3620}
+            height={2036}
+          />
         </SwiperSlide>
         <SwiperSlide>
-          <Image src="/images/5.webp" alt="" width={3620} height={2036} />
+          <Image
+            src="/images/bg-sub-cryptech.webp"
+            alt=""
+            width={3620}
+            height={2036}
+          />
         </SwiperSlide>
         {/* <SwiperSlide>Slide 3</SwiperSlide>
         <SwiperSlide>Slide 4</SwiperSlide>
