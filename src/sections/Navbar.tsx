@@ -49,15 +49,24 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
               </DisclosureButton>
             </div>
             <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-between">
-              <div className="flex flex-shrink-0 items-center gap-2">
-                <Image
+              <div className="flex flex-shrink-0 items-center gap-1">
+                {/* <Image
                   alt="CtLogo"
                   src="/images/ctlogo.png"
                   width={75}
                   height={75}
                   className="h-8 w-auto"
-                />
-                <div className="text-xl font-semibold">Cryptech Services</div>
+                /> */}
+                <div
+                  className={`absolute text-4xl transition-colors duration-100 ease-in-out ${
+                    isDarkMode ? "text-[#d9ecff]" : "text-[#033269]"
+                  }`}
+                >
+                  ❖
+                </div>
+                <div className="text-xl font-semibold ml-9">
+                  Cryptech Services
+                </div>
               </div>
               <div className="hidden sm:ml-6 sm:block">
                 <div className="flex space-x-4">

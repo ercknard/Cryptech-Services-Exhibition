@@ -22,9 +22,9 @@ export default function HeroSwipper() {
       <Swiper
         pagination={true}
         modules={[Autoplay, Pagination]}
-        className="mySwiper !w-[50vw]"
+        className="mySwiper !absolute !w-full !-z-10 opacity-50"
         autoplay={{
-          delay: 2500,
+          delay: 5000,
           disableOnInteraction: false,
         }}
       >
