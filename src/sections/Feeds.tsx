@@ -59,7 +59,7 @@ export default function BasicTabs() {
             >
               <Tab label="Events" {...a11yProps(0)} />
               <Tab label="Commits" {...a11yProps(1)} />
-              <Tab label="Repositories" {...a11yProps(3)} />
+              {/* <Tab label="Repositories" {...a11yProps(3)} /> */}
             </Tabs>
           </Box>
           <CustomTabPanel value={value} index={0}>
@@ -68,9 +68,9 @@ export default function BasicTabs() {
           <CustomTabPanel value={value} index={1}>
             <GitFeedCommits />
           </CustomTabPanel>
-          <CustomTabPanel value={value} index={3}>
+          {/* <CustomTabPanel value={value} index={3}>
             <GitFeedRepos />
-          </CustomTabPanel>
+          </CustomTabPanel> */}
         </Box>
       </div>
     );
