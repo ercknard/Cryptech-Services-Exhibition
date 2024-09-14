@@ -87,20 +87,24 @@ const GitFeed: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <div>
+                  <div className="mb-2">
                     <span className="font-semibold text-xl">Event ID:</span>
                     <span> {event.id}</span>
                   </div>
                   <div>
-                    <span className="font-semibold text-xl">Type: </span>
+                    <span className="font-semibold">Repo Name:</span>
+                    <span> {event.repo.name}</span>
+                  </div>
+                  <div>
+                    <span className="font-semibold">Type: </span>
                     <span>{event.type}</span>
                   </div>
                   <div>
-                    <span className="font-semibold text-xl">Ref: </span>
-                    <span>{event.payload.ref}</span>
+                    <span className="font-semibold">Ref: </span>
+                    <span>{event.payload.ref || "N/A"}</span>
                   </div>
                   <div>
-                    <span className="font-semibold text-xl">Created at: </span>
+                    <span className="font-semibold">Created at: </span>
                     <span>{new Date(event.created_at).toLocaleString()}</span>
                   </div>
                 </div>
