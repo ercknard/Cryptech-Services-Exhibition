@@ -102,7 +102,8 @@ const GitFeed: React.FC = () => {
                 </div>
                 <div>
                   <span className="font-semibold text-xl">SHA:</span>
-                  <span> {commit.sha}</span>
+                  <span> {commit.sha.slice(0, 10)}</span>{" "}
+                  {/* Truncate SHA to 10 chars */}
                 </div>
                 <div>
                   <span className="font-semibold text-xl">Author: </span>

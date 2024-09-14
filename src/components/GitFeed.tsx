@@ -40,12 +40,10 @@ const GitFeed: React.FC = () => {
 
         // GitHub API does not provide total count directly in the headers; total pages may need custom logic if paginated.
         const itemsPerPage = 5; // Adjust if necessary
-        const totalCommitsCount = response.data.length; // This is a simple approximation
+        const totalEventsCount = response.data.length; // This is a simple approximation
 
         // Calculate total pages based on the desired items per page (5) and total count
-        const calculatedTotalPages = Math.ceil(
-          totalCommitsCount / itemsPerPage
-        );
+        const calculatedTotalPages = Math.ceil(totalEventsCount / itemsPerPage);
         setTotalPages(calculatedTotalPages);
       } catch (error) {
         console.error("Error fetching GitHub events:", error);
@@ -101,7 +99,8 @@ const GitFeed: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-semibold">Ref: </span>
-                    <span>{event.payload.ref || "N/A"}</span>
+                    <span>{event.payload.ref?.slice(0, 10) || "N/A"}</span>{" "}
+                    {/* Truncate ref to 10 chars */}
                   </div>
                   <div>
                     <span className="font-semibold">Created at: </span>

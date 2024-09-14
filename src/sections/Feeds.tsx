@@ -57,7 +57,7 @@ export default function BasicTabs() {
               onChange={handleChange}
               aria-label="basic tabs example"
             >
-              <Tab label="Repos" {...a11yProps(0)} />
+              <Tab label="Repositories" {...a11yProps(0)} />
               <Tab label="Events" {...a11yProps(1)} />
               <Tab label="Commits" {...a11yProps(2)} />
             </Tabs>
