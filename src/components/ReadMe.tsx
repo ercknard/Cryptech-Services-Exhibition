@@ -19,7 +19,11 @@ const ReadmePage = () => {
 
   return (
     <div>
-      {content ? <ReactMarkdown>{content}</ReactMarkdown> : <p>Loading...</p>}
+      {content ? (
+        <ReactMarkdown className="react">{content}</ReactMarkdown>
+      ) : (
+        <p>Loading...</p>
+      )}
     </div>
   );
 };

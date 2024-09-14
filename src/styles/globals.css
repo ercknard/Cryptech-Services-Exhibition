@@ -31,3 +31,22 @@ body {
     text-wrap: balance;
   }
 }
+
+.react h1 {
+  font-size: 1.5rem !important;
+  text-decoration: underline !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.react h2 {
+  font-size: 1.25rem !important;
+  margin-top: 0.15rem !important;
+  margin-bottom: 0.15rem !important;
+}
+
+.react ul li::before {
+  content: "❖";
+  margin-left: 0.5rem;
+  margin-right: 0.25rem;
+}
