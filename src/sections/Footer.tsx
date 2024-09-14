@@ -15,7 +15,7 @@ export default class Footer extends Component<Props, State> {
   render() {
     return (
       <CtCustomFooterBox>
-        <footer className="lg:px-8 relative z-20">
+        <footer className="px-4 lg:px-8 relative z-20">
           <div className="mx-auto w-full max-w-7xl py-6 lg:py-8">
             <div className="md:flex md:justify-between">
               <div className="mb-6 md:mb-0 lg:w-[50%] w-full">
