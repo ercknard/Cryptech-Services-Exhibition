@@ -73,7 +73,10 @@ const GitFeed: React.FC = () => {
       <ul className="relative flex flex-col gap-4">
         {events.map((event) => (
           <li className="relative !min-w-[20%]" key={event.id}>
-            <Link href={event.repo.url} target="_blank">
+            <Link
+              href={`https://github.com/${event.repo.name}`}
+              target="_blank"
+            >
               <CtCustomBoxGIt>
                 <div className="absolute right-4 top-4 mb-4">
                   <Image
@@ -91,6 +94,10 @@ const GitFeed: React.FC = () => {
                   <div>
                     <span className="font-semibold text-xl">Type: </span>
                     <span>{event.type}</span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-xl">Ref: </span>
+                    <span>{event.payload.ref}</span>
                   </div>
                   <div>
                     <span className="font-semibold text-xl">Created at: </span>
