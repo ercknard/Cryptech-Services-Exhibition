@@ -37,6 +37,7 @@ body {
   text-decoration: underline !important;
   margin-top: 0.25rem !important;
   margin-bottom: 0.25rem !important;
+  font-weight: 600 !important;
 }
 
 .react h2 {
