@@ -38,7 +38,11 @@ const GitFeedCommits: React.FC = () => {
         const reposResponse = await axios.get(`${API_URL}/orgs/${owner}/repos`);
         const repos: GitHubRepo[] = reposResponse.data;
 
-        // Fetch commits for each repository
+        // Ensure repos is an array
+        if (!Array.isArray(repos)) {
+          throw new Error("Unexpected data format: repos is not an array");
+        }
+
         const commitsPromises = repos.map((repo) =>
           axios.get(
             `${API_URL}/repos/${owner}/${repo.name}/commits?per_page=5&page=${page}`
@@ -46,14 +50,28 @@ const GitFeedCommits: React.FC = () => {
         );
         const commitsResponses = await Promise.all(commitsPromises);
 
-        // Flatten all commits into a single array and handle pagination
+        // Log each response
+        commitsResponses.forEach((response) => {
+          console.log("Commits response data:", response.data);
+          if (!Array.isArray(response.data)) {
+            throw new Error(
+              "Unexpected data format: response.data is not an array"
+            );
+          }
+        });
+
+        // Flatten and filter commits
         const allCommits = commitsResponses.flatMap(
           (response) => response.data
         );
 
-        // Calculate total pages based on the number of commits
+        // Check if allCommits is an array
+        if (!Array.isArray(allCommits)) {
+          throw new Error("Unexpected data format: allCommits is not an array");
+        }
+
         const itemsPerPage = 5;
-        const totalCommitsCount = allCommits.length; // Total commits from all repos
+        const totalCommitsCount = allCommits.length;
         const calculatedTotalPages = Math.ceil(
           totalCommitsCount / itemsPerPage
         );
@@ -66,7 +84,7 @@ const GitFeedCommits: React.FC = () => {
         );
         setCommits(paginatedCommits);
       } catch (error) {
-        console.error("Error fetching GitHub commits:", error);
+        console.error("Error fetching GitHub commits:");
       }
     };
 
@@ -107,21 +125,20 @@ const GitFeedCommits: React.FC = () => {
                     height={50}
                   />
                 </div>
-                <div>
-                  <span className="font-semibold text-xl">SHA:</span>
+                <div className="mb-2">
+                  <span className="font-semibold text-lg">SHA:</span>
                   <span> {truncateWithEllipsis(commit.sha, 10)}</span>{" "}
-                  {/* Truncate SHA to 10 chars with ellipsis */}
                 </div>
                 <div>
-                  <span className="font-semibold text-xl">Author: </span>
+                  <span className="font-medium">Author: </span>
                   <span>{commit.commit.author.name}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-xl">Message: </span>
+                  <span className="font-medium">Message: </span>
                   <span>{commit.commit.message}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-xl">Date: </span>
+                  <span className="font-medium">Date: </span>
                   <span>
                     {new Date(commit.commit.author.date).toLocaleString()}
                   </span>

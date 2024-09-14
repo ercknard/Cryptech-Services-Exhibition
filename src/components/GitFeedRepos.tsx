@@ -10,7 +10,7 @@ interface GitHubRepo {
   language: string;
 }
 
-const GitFeed: React.FC = () => {
+const GitFeedRepos: React.FC = () => {
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -112,4 +112,4 @@ const GitFeed: React.FC = () => {
   );
 };
 
-export default GitFeed;
+export default GitFeedRepos;

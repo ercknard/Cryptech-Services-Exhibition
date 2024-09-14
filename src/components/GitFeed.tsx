@@ -40,10 +40,12 @@ const GitFeed: React.FC = () => {
 
         // GitHub API does not provide total count directly in the headers; total pages may need custom logic if paginated.
         const itemsPerPage = 5; // Adjust if necessary
-        const totalEventsCount = response.data.length; // This is a simple approximation
+        const totalCommitsCount = response.data.length; // This is a simple approximation
 
         // Calculate total pages based on the desired items per page (5) and total count
-        const calculatedTotalPages = Math.ceil(totalEventsCount / itemsPerPage);
+        const calculatedTotalPages = Math.ceil(
+          totalCommitsCount / itemsPerPage
+        );
         setTotalPages(calculatedTotalPages);
       } catch (error) {
         console.error("Error fetching GitHub events:", error);
@@ -66,13 +68,6 @@ const GitFeed: React.FC = () => {
     }
   };
 
-  const truncateWithEllipsis = (text: string, maxLength: number) => {
-    if (text.length > maxLength) {
-      return `${text.slice(0, maxLength)}...`;
-    }
-    return text;
-  };
-
   return (
     <div>
       <ul className="relative flex flex-col gap-4">
@@ -93,25 +88,23 @@ const GitFeed: React.FC = () => {
                 </div>
                 <div>
                   <div className="mb-2">
-                    <span className="font-semibold text-xl">Event ID:</span>
+                    <span className="font-semibold text-lg">Event ID:</span>
                     <span> {event.id}</span>
                   </div>
                   <div>
-                    <span className="font-semibold">Repo:</span>
+                    <span className="font-medium">Repo Name:</span>
                     <span> {event.repo.name}</span>
                   </div>
                   <div>
-                    <span className="font-semibold">Type: </span>
+                    <span className="font-medium">Type: </span>
                     <span>{event.type}</span>
                   </div>
-                  <div>
-                    <span className="font-semibold">Ref: </span>
-                    <span>
-                      {truncateWithEllipsis(event.payload.ref, 10) || "N/A"}
-                    </span>
+                  <div className="max-w-[3/4]">
+                    <span className="font-medium">Ref: </span>
+                    <span>{event.payload.ref || "N/A"}</span>
                   </div>
                   <div>
-                    <span className="font-semibold">Created at: </span>
+                    <span className="font-medium">Created at: </span>
                     <span>{new Date(event.created_at).toLocaleString()}</span>
                   </div>
                 </div>
