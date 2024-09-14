@@ -24,7 +24,7 @@ interface GitHubRepo {
   name: string;
 }
 
-const GitFeed: React.FC = () => {
+const GitFeedCommits: React.FC = () => {
   const [commits, setCommits] = useState<GitHubCommit[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -85,6 +85,13 @@ const GitFeed: React.FC = () => {
     }
   };
 
+  const truncateWithEllipsis = (text: string, maxLength: number) => {
+    if (text.length > maxLength) {
+      return `${text.slice(0, maxLength)}...`;
+    }
+    return text;
+  };
+
   return (
     <div>
       <ul className="relative flex flex-col gap-4">
@@ -102,8 +109,8 @@ const GitFeed: React.FC = () => {
                 </div>
                 <div>
                   <span className="font-semibold text-xl">SHA:</span>
-                  <span> {commit.sha.slice(0, 10)}</span>{" "}
-                  {/* Truncate SHA to 10 chars */}
+                  <span> {truncateWithEllipsis(commit.sha, 10)}</span>{" "}
+                  {/* Truncate SHA to 10 chars with ellipsis */}
                 </div>
                 <div>
                   <span className="font-semibold text-xl">Author: </span>
@@ -137,4 +144,4 @@ const GitFeed: React.FC = () => {
   );
 };
 
-export default GitFeed;
+export default GitFeedCommits;

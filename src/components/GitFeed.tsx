@@ -66,6 +66,13 @@ const GitFeed: React.FC = () => {
     }
   };
 
+  const truncateWithEllipsis = (text: string, maxLength: number) => {
+    if (text.length > maxLength) {
+      return `${text.slice(0, maxLength)}...`;
+    }
+    return text;
+  };
+
   return (
     <div>
       <ul className="relative flex flex-col gap-4">
@@ -90,7 +97,7 @@ const GitFeed: React.FC = () => {
                     <span> {event.id}</span>
                   </div>
                   <div>
-                    <span className="font-semibold">Repo Name:</span>
+                    <span className="font-semibold">Repo:</span>
                     <span> {event.repo.name}</span>
                   </div>
                   <div>
@@ -99,8 +106,9 @@ const GitFeed: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-semibold">Ref: </span>
-                    <span>{event.payload.ref?.slice(0, 10) || "N/A"}</span>{" "}
-                    {/* Truncate ref to 10 chars */}
+                    <span>
+                      {truncateWithEllipsis(event.payload.ref, 10) || "N/A"}
+                    </span>
                   </div>
                   <div>
                     <span className="font-semibold">Created at: </span>
