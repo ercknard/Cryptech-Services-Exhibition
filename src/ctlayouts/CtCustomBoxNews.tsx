@@ -5,8 +5,8 @@ import { BoxProps } from "@mui/material";
 const CtCustomBoxNews = styled(Box)<BoxProps>(({ theme }) => ({
   background:
     theme.palette.mode === "dark"
-      ? "#0f2a4e" // Dark mode gradient
-      : "#e8f3ff", // Light mode
+      ? "#0f2a4e75" // Dark mode gradient
+      : "#e8f3ff75", // Light mode
   boxShadow:
     theme.palette.mode === "dark"
       ? "0px 4px 4px rgba(0, 0, 0, 0.5)" // Dark mode shadow
