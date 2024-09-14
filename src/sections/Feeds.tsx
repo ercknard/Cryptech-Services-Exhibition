@@ -1,21 +1,77 @@
 "use client";
-import React, { Component } from "react";
+import React from "react";
 import CtCustomSectionTitle from "@/ctlayouts/CtCustomSectionTitle";
 import GitFeed from "@/components/GitFeed";
+import GitFeedCommits from "@/components/GitFeedCommits";
+import GitFeedRepos from "@/components/GitFeedRepos";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import Box from "@mui/material/Box";
 
-type Props = {};
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
 
-type State = {};
+function CustomTabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
 
-export default class Feeds extends Component<Props, State> {
-  render() {
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
+    </div>
+  );
+}
+
+function a11yProps(index: number) {
+  return {
+    id: `simple-tab-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`,
+  };
+}
+
+export default function BasicTabs() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+  {
     return (
       <div
         id="feeds"
         className="relative mx-auto w-full max-w-7xl py-6 lg:px-0 !px-4"
       >
         <CtCustomSectionTitle>GitHub Feeds</CtCustomSectionTitle>
-        <GitFeed />
+        <Box sx={{ width: "100%" }}>
+          <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+            <Tabs
+              value={value}
+              onChange={handleChange}
+              aria-label="basic tabs example"
+            >
+              <Tab label="Repos" {...a11yProps(0)} />
+              <Tab label="Events" {...a11yProps(1)} />
+              <Tab label="Commits" {...a11yProps(2)} />
+            </Tabs>
+          </Box>
+          <CustomTabPanel value={value} index={0}>
+            <GitFeedRepos />
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={1}>
+            <GitFeed />
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={2}>
+            <GitFeedCommits />
+          </CustomTabPanel>
+        </Box>
       </div>
     );
   }

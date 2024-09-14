@@ -113,7 +113,7 @@ const GitFeed: React.FC = () => {
           </li>
         ))}
       </ul>
-      {/* <div className="pt-4 z-10">
+      <div className="pt-4 z-10">
         <button onClick={handlePrevPage} disabled={page === 1}>
           Previous
         </button>
@@ -121,7 +121,7 @@ const GitFeed: React.FC = () => {
         <button onClick={handleNextPage} disabled={page === totalPages}>
           Next
         </button>
-      </div> */}
+      </div>
     </div>
   );
 };
