@@ -45,6 +45,10 @@ body {
   margin-bottom: 0.15rem !important;
 }
 
+.react hr {
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.25rem !important;
+}
 .react ul li::before {
   content: "❖";
   margin-left: 0.5rem;
