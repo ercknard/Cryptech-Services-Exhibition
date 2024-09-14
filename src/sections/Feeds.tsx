@@ -50,7 +50,7 @@ export default function BasicTabs() {
         className="relative mx-auto w-full max-w-7xl py-6 lg:px-0 !px-4"
       >
         <CtCustomSectionTitle>GitHub Feeds</CtCustomSectionTitle>
-        <Box sx={{ width: "100%" }}>
+        <Box className="!px-0" sx={{ width: "100%" }}>
           <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
             <Tabs
               value={value}
