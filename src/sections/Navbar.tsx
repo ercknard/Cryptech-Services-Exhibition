@@ -4,18 +4,18 @@ import {
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
-import Image from "next/image";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 import CtCustomNavBox from "@/ctlayouts/CtCustomNavBox";
 import { Tooltip } from "@mui/material";
+import Link from "next/link"; // Import Link from next/link
 
 const navigation = [
-  { name: "Games", href: "#", current: true },
+  { name: "News", href: "#", current: true },
+  { name: "Games", href: "#", current: false },
   { name: "Projects", href: "#", current: false },
-  { name: "Team", href: "#", current: false },
-  { name: "News", href: "#", current: false },
+  { name: "Profile", href: "#", current: false },
 ];
 
 function classNames(...classes: string[]) {
@@ -30,8 +30,8 @@ interface NavbarProps {
 export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
   return (
     <CtCustomNavBox>
-      <Disclosure as="nav">
-        <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+      <Disclosure as="nav" className="lg:px-8 relative z-20">
+        <div className="mx-auto w-full max-w-7xl">
           <div className="relative flex h-16 items-center justify-between">
             <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
               {/* Mobile menu button */}
@@ -71,7 +71,7 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
               <div className="hidden sm:ml-6 sm:block">
                 <div className="flex space-x-4">
                   {navigation.map((item) => (
-                    <a
+                    <Link
                       key={item.name}
                       href={item.href}
                       aria-current={item.current ? "page" : undefined}
@@ -87,7 +87,7 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
                       )}
                     >
                       {item.name}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -127,7 +127,7 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
             {navigation.map((item) => (
               <DisclosureButton
                 key={item.name}
-                as="a"
+                as={Link} // Change DisclosureButton to Link for mobile view
                 href={item.href}
                 aria-current={item.current ? "page" : undefined}
                 className={classNames(
