@@ -17,7 +17,7 @@ const MyComponent = () => {
   const theme = useTheme(); // Access the theme
 
   return (
-    <CtCustomHeroBox>
+    <CtCustomHeroBox className="hidden lg:block">
       {theme.palette.mode === "dark" ? (
         <HeroSwipper /> // Render DarkModeComponent in dark mode
       ) : (
