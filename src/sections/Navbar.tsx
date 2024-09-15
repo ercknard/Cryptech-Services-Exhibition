@@ -13,10 +13,10 @@ import Link from "next/link"; // Import Link from next/link
 
 const navigation = [
   { name: "News", href: "#news", current: true },
-  { name: "Feeds", href: "#feeds", current: false },
   { name: "Games", href: "#", current: false },
   { name: "Projects", href: "#", current: false },
   { name: "Profile", href: "#", current: false },
+  { name: "Feeds", href: "#feeds", current: false },
 ];
 
 function classNames(...classes: string[]) {
