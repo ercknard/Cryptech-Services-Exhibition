@@ -22,7 +22,7 @@ export default function HeroSwipper() {
       <Swiper
         pagination={true}
         modules={[Autoplay, Pagination]}
-        className="mySwiper !absolute !w-full !-z-10 opacity-50"
+        className="mySwiper !absolute !w-full !-z-10 !h-1/2"
         autoplay={{
           delay: 5000,
           disableOnInteraction: false,
@@ -30,7 +30,8 @@ export default function HeroSwipper() {
       >
         <SwiperSlide className="w-4">
           <Image
-            src="/images/bg-main-cryptech-low1.webp"
+            className="object-cover"
+            src="/images/bg-main-corruption-low1.webp"
             alt=""
             width={3620}
             height={2036}
@@ -38,19 +39,53 @@ export default function HeroSwipper() {
         </SwiperSlide>
         <SwiperSlide>
           <Image
-            src="/images/bg-sub-cryptech.webp"
+            className="object-cover"
+            src="/images/bg-main-cryptech-low1.webp"
             alt=""
             width={3620}
             height={2036}
           />
         </SwiperSlide>
-        {/* <SwiperSlide>Slide 3</SwiperSlide>
-        <SwiperSlide>Slide 4</SwiperSlide>
-        <SwiperSlide>Slide 5</SwiperSlide>
-        <SwiperSlide>Slide 6</SwiperSlide>
-        <SwiperSlide>Slide 7</SwiperSlide>
-        <SwiperSlide>Slide 8</SwiperSlide>
-        <SwiperSlide>Slide 9</SwiperSlide> */}
+        <SwiperSlide>
+          {" "}
+          <Image
+            className="object-cover"
+            src="/images/bg-main-medieval-low1.webp"
+            alt=""
+            width={3620}
+            height={2036}
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          {" "}
+          <Image
+            className="object-cover"
+            src="/images/bg-main-scifi-low1.webp"
+            alt=""
+            width={3620}
+            height={2036}
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          {" "}
+          <Image
+            className="object-cover"
+            src="/images/bg-sub-medieval-low1.webp"
+            alt=""
+            width={3620}
+            height={2036}
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          {" "}
+          <Image
+            className="object-cover"
+            src="/images/bg-sub-nether-low1.webp"
+            alt=""
+            width={3620}
+            height={2036}
+          />
+        </SwiperSlide>
       </Swiper>
     </>
   );

@@ -13,9 +13,9 @@ import Link from "next/link"; // Import Link from next/link
 
 const navigation = [
   { name: "News", href: "#news", current: true },
-  { name: "Games", href: "#", current: false },
-  { name: "Projects", href: "#", current: false },
-  { name: "Profile", href: "#", current: false },
+  { name: "Games", href: "#games", current: false },
+  { name: "Projects", href: "#projects", current: false },
+  { name: "Profile", href: "#profile", current: false },
   { name: "Feeds", href: "#feeds", current: false },
 ];
 
