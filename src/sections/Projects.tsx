@@ -21,13 +21,16 @@ export default class Projects extends Component<Props, State> {
         <div className="flex flex-col gap-4 sm:flex-row items-center justify-between ">
           <Link
             className="relative max-w-[90%%] sm:max-w-[32%]"
-            href={"https://cryptechtest.xyz/"}
+            href={
+              "https://play.google.com/store/apps/details?id=com.metrimask_mobile"
+            }
             target="_blank"
           >
             <CtCustomBox>
               <CtCustomSplashBox className="absolute w-full h-full !z-10" />
               <div className="absolute flex flex-col bottom-4 left-4 z-10">
                 <span className="text-2xl font-semibold">MetriMask Mobile</span>
+                <span className="text-xl mt-1">Mobile wallet for Metrix</span>
               </div>
               <Image
                 alt="Avatar"
@@ -39,13 +42,14 @@ export default class Projects extends Component<Props, State> {
           </Link>
           <Link
             className="relative max-w-[90%%] sm:max-w-[32%]"
-            href={"https://cryptechcraft.xyz/"}
+            href={"https://metrix.place/"}
             target="_blank"
           >
             <CtCustomBox>
               <CtCustomSplashBox className="absolute w-full h-full !z-10" />
               <div className="absolute flex flex-col bottom-4 left-4 z-10">
                 <span className="text-2xl font-semibold">metrix.place</span>
+                <span className="text-xl mt-1">Communial graffiti board</span>
               </div>
               <Image
                 alt="Avatar"
@@ -57,13 +61,16 @@ export default class Projects extends Component<Props, State> {
           </Link>
           <Link
             className="relative max-w-[90%%] sm:max-w-[32%]"
-            href={"https://pz.scc.tips/"}
+            href={"https://metrixlgp.finance/"}
             target="_blank"
           >
             <CtCustomBox>
               <CtCustomSplashBox className="absolute w-full h-full !z-10" />
               <div className="absolute flex flex-col bottom-4 left-4 z-10">
                 <span className="text-2xl font-semibold">Metrix LGP</span>
+                <span className="text-xl mt-1">
+                  Metrix Liquid Governance Protocol
+                </span>
               </div>
               <Image
                 alt="Avatar"

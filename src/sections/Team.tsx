@@ -1,9 +1,7 @@
 "use client";
 import React, { Component } from "react";
 import CtCustomSectionTitle from "@/ctlayouts/CtCustomSectionTitle";
-import CtCustomSplashBox from "@/ctlayouts/CtCustomSplashBox";
 import CtCustomBox from "@/ctlayouts/CtCustomBox";
-import Image from "next/image";
 
 type Props = {};
 
@@ -21,7 +19,7 @@ export default class Team extends Component<Props, State> {
           <div className="flex flex-col gap-4 sm:flex-row items-center justify-between flex-wrap">
             <div className="relative max-w-[90%%] sm:max-w-[24%]">
               <CtCustomBox className="w-[297.21px] h-[100px]">
-                <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+                {/* <CtCustomSplashBox className="absolute w-full h-full !z-10" /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">Squidicuz</span>
                   <span className="text-xl mt-1">Admin</span>
@@ -36,7 +34,7 @@ export default class Team extends Component<Props, State> {
             </div>
             <div className="relative max-w-[90%%] sm:max-w-[24%]">
               <CtCustomBox className="w-[297.21px] h-[100px]">
-                <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+                {/* <CtCustomSplashBox className="absolute w-full h-full !z-10" /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">Seqsee</span>
                   <span className="text-xl mt-1">Admin</span>
@@ -51,7 +49,7 @@ export default class Team extends Component<Props, State> {
             </div>
             <div className="relative max-w-[90%%] sm:max-w-[24%]">
               <CtCustomBox className="w-[297.21px] h-[100px]">
-                <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+                {/* <CtCustomSplashBox className="absolute w-full h-full !z-10" /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">Vanikoro</span>
                   <span className="text-xl mt-1">Developer</span>
@@ -66,7 +64,7 @@ export default class Team extends Component<Props, State> {
             </div>
             <div className="relative max-w-[90%%] sm:max-w-[24%]">
               <CtCustomBox className="w-[297.21px] h-[100px]">
-                <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+                {/* <CtCustomSplashBox className="absolute w-full h-full !z-10" /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">RasAlGhul</span>
                   <span className="text-xl mt-1">Developer</span>
@@ -81,7 +79,7 @@ export default class Team extends Component<Props, State> {
             </div>
             <div className="relative max-w-[90%%] sm:max-w-[24%]">
               <CtCustomBox className="w-[297.21px] h-[100px]">
-                <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+                {/* <CtCustomSplashBox className="absolute w-full h-full !z-10" /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">Boehmerang</span>
                   <span className="text-xl mt-1">Developer</span>
@@ -96,7 +94,7 @@ export default class Team extends Component<Props, State> {
             </div>
             <div className="relative max-w-[90%%] sm:max-w-[24%]">
               <CtCustomBox className="w-[297.21px] h-[100px]">
-                <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+                {/* <CtCustomSplashBox className="absolute w-full h-full !z-10" /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">Baydroid</span>
                   <span className="text-xl mt-1">Developer</span>
@@ -111,7 +109,7 @@ export default class Team extends Component<Props, State> {
             </div>
             <div className="relative max-w-[90%%] sm:max-w-[24%]">
               <CtCustomBox className="w-[297.21px] h-[100px]">
-                <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+                {/* <CtCustomSplashBox className="absolute w-full h-full !z-10" /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">Jekz</span>
                   <span className="text-xl mt-1">Security Researcher</span>
@@ -126,7 +124,7 @@ export default class Team extends Component<Props, State> {
             </div>
             <div className="relative max-w-[90%%] sm:max-w-[24%]">
               <CtCustomBox className="w-[297.21px] h-[100px]">
-                <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+                {/* <CtCustomSplashBox className="absolute w-full h-full !z-10" /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">Ercknard</span>
                   <span className="text-xl mt-1">Developer</span>

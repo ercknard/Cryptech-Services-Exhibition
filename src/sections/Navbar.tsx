@@ -12,7 +12,7 @@ import { Tooltip } from "@mui/material";
 import Link from "next/link"; // Import Link from next/link
 
 const navigation = [
-  { name: "News", href: "#news", current: true },
+  { name: "News", href: "#news", current: false },
   { name: "Games", href: "#games", current: false },
   { name: "Projects", href: "#projects", current: false },
   { name: "Profile", href: "#profile", current: false },

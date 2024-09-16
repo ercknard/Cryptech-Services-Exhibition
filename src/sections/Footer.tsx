@@ -44,17 +44,26 @@ export default class Footer extends Component<Props, State> {
                   </h2>
                   <ul className="text-gray-400 font-medium">
                     <li className="mb-4">
-                      <Link href="#" className="hover:underline">
+                      <Link
+                        href="https://cryptechtest.xyz/"
+                        className="hover:underline"
+                      >
                         <CtCustomLinks>CryptechTest</CtCustomLinks>
                       </Link>
                     </li>
                     <li className="mb-4">
-                      <Link href="#" className="hover:underline">
+                      <Link
+                        href="https://cryptechcraft.xyz/"
+                        className="hover:underline"
+                      >
                         <CtCustomLinks>CryptechCraft</CtCustomLinks>
                       </Link>
                     </li>
                     <li>
-                      <Link href="#" className="hover:underline">
+                      <Link
+                        href="https://pz.scc.tips/"
+                        className="hover:underline"
+                      >
                         <CtCustomLinks>Zomboid on SCC.Tips</CtCustomLinks>
                       </Link>
                     </li>
@@ -66,17 +75,26 @@ export default class Footer extends Component<Props, State> {
                   </h2>
                   <ul className="text-gray-400 font-medium">
                     <li className="mb-4">
-                      <Link href="#" className="hover:underline">
+                      <Link
+                        href="https://play.google.com/store/apps/details?id=com.metrimask_mobile"
+                        className="hover:underline"
+                      >
                         <CtCustomLinks>Metrimask Mobile</CtCustomLinks>
                       </Link>
                     </li>
                     <li className="mb-4">
-                      <Link href="#" className="hover:underline">
+                      <Link
+                        href="https://metrix.place/"
+                        className="hover:underline"
+                      >
                         <CtCustomLinks>metrix.place</CtCustomLinks>
                       </Link>
                     </li>
                     <li>
-                      <Link href="#" className="hover:underline">
+                      <Link
+                        href="https://metrixlgp.finance/"
+                        className="hover:underline"
+                      >
                         <CtCustomLinks>Metrix LGP</CtCustomLinks>
                       </Link>
                     </li>
