@@ -2,47 +2,63 @@ import React from "react";
 import CtCustomSectionTitle from "@/ctlayouts/CtCustomSectionTitle";
 import CtCustomBox from "@/ctlayouts/CtCustomBox";
 import CtCustomTooltip from "@/ctlayouts/CtCustomTooltip";
+import Image from "next/image";
+
+interface TeamMember {
+  name: string;
+  role: string;
+  tooltip: string; // For the image URL or tooltip content
+  tooltipText: string;
+}
 
 const teamMembers = [
   {
     name: "Squidicuz",
     role: "Admin",
-    tooltip: "ADMIN - Consultant - Developer",
+    image: "/images/squid.webp",
+    tooltipText: "ADMIN - Consultant - Developer",
   },
   {
     name: "Seqsee",
     role: "Admin",
-    tooltip: "ADMIN - Consultant - Developer",
+    image: "/images/seqsee.webp",
+    tooltipText: "ADMIN - Consultant - Developer",
   },
   {
     name: "Vanikoro",
     role: "Developer",
-    tooltip: "Junior Developer",
+    image: "/images/vanikoro.webp",
+    tooltipText: "Junior Developer",
   },
   {
     name: "RasAlGhul",
     role: "Developer",
-    tooltip: "Photographer - Consultant - Developer",
+    image: "/images/ras.webp",
+    tooltipText: "Photographer - Consultant - Developer",
   },
   {
     name: "Boehmerang",
     role: "Developer",
-    tooltip: "CAD Designer - Consultant - Developer",
+    image: "/images/boehmerang.webp",
+    tooltipText: "CAD Designer - Consultant - Developer",
   },
   {
     name: "Baydroid",
     role: "Developer",
-    tooltip: "Cryptographer - Consultant - Developer",
+    image: "/images/baydroid.webp",
+    tooltipText: "Cryptographer - Consultant - Developer",
   },
   {
     name: "Jekz",
     role: "Security Researcher",
-    tooltip: "Security Researcher - Graphic Artist - Penetration Tester",
+    image: "/images/jekz.webp",
+    tooltipText: "Security Researcher - Graphic Artist - Penetration Tester",
   },
   {
     name: "Ercknard",
     role: "Developer",
-    tooltip: "Web Designer - Graphic Designer - Developer",
+    image: "/images/ercknard.webp",
+    tooltipText: "Web Designer - Graphic Designer - Developer",
   },
 ];
 
@@ -58,9 +74,21 @@ const Team: React.FC = () => (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4 sm:flex-row items-center justify-between flex-wrap">
         {teamMembers.map((member) => (
-          <CtCustomTooltip key={member.name} title={member.tooltip}>
+          <CtCustomTooltip
+            key={member.name}
+            title={
+              <div className="flex flex-col items-center space-x-2">
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  style={{ width: "200px", height: "auto" }}
+                />
+                <div>{member.tooltipText}</div>
+              </div>
+            }
+          >
             <div className="relative max-w-[90%] sm:max-w-[24%]">
-              <CtCustomBox className="xl:w-[297.21px] w-[230px] h-[100px]">
+              <CtCustomBox className="xl:w-[297.21px] w-[230px] h-[120px]">
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">{member.name}</span>
                   <span className="text-lg mt-1">{member.role}</span>

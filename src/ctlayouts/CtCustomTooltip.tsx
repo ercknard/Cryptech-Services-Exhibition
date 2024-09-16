@@ -1,14 +1,24 @@
-import Tooltip from "@mui/material/Tooltip";
+import Tooltip, { TooltipProps } from "@mui/material/Tooltip";
 import { styled } from "@mui/material/styles";
 
-const CtCustomTooltip = styled(Tooltip)(({ theme }) => ({
-  ".MuiTooltip-tooltip": {
-    backgroundColor: theme.palette.info.main,
-    color: theme.palette.common.white,
-    fontSize: theme.typography.pxToRem(14),
-    borderRadius: theme.shape.borderRadius,
-    padding: theme.spacing(1),
+const CustomTooltip = styled(({ className, title, ...props }: TooltipProps) => (
+  <Tooltip {...props} classes={{ popper: className }} title={title} arrow>
+    <div>{props.children}</div>
+  </Tooltip>
+))(({ theme }) => ({
+  tooltip: {
+    backgroundColor: "transparent !important",
+    color: "transparent !important",
+    fontSize: "inherit",
+    borderRadius: "inherit",
+    padding: "0",
+  },
+  popper: {
+    pointerEvents: "none",
+  },
+  arrow: {
+    color: "transparent !important",
   },
 }));
 
-export default CtCustomTooltip;
+export default CustomTooltip;
