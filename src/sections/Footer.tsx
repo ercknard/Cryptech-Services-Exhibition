@@ -13,6 +13,8 @@ export default class Footer extends Component<Props, State> {
   state = {};
 
   render() {
+    const currentYear: number = new Date().getFullYear();
+
     return (
       <CtCustomFooterBox>
         <footer className="px-4 lg:px-8 relative z-20 mt-8">
@@ -128,7 +130,7 @@ export default class Footer extends Component<Props, State> {
             <hr className="my-6 sm:mx-auto border-gray-700 lg:my-8" />
             <div className="sm:flex sm:items-center sm:justify-between">
               <span className="text-sm sm:text-center">
-                © 2024{" "}
+                © {currentYear}{" "}
                 <Link href="#" className="hover:underline">
                   Cryptech Services
                 </Link>
