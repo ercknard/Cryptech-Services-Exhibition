@@ -87,7 +87,7 @@ const Team: React.FC = () => (
               </div>
             }
           >
-            <div className="relative max-w-[90%] sm:max-w-[24%]">
+            <div className="relative max-w-[90%]">
               <CtCustomBox className="xl:w-[297.21px] w-[230px] h-[120px]">
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">{member.name}</span>
