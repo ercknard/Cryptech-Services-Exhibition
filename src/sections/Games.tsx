@@ -18,6 +18,9 @@ export default class Games extends Component<Props, State> {
         className="relative mx-auto w-full max-w-7xl py-6 lg:px-0 !px-4"
       >
         <CtCustomSectionTitle>Game Servers</CtCustomSectionTitle>
+        <div className="text-lg -mt-3 mb-4 text-gray-500">
+          Come play with us and join the fun!
+        </div>
         <div className="flex flex-col gap-4 sm:flex-row items-center justify-between ">
           <Link
             className="relative max-w-[90%%] sm:max-w-[32%]"
@@ -28,7 +31,7 @@ export default class Games extends Component<Props, State> {
               <CtCustomSplashBox className="absolute w-full h-full !z-10" />
               <div className="absolute flex flex-col bottom-4 left-4 z-10">
                 <span className="text-2xl font-semibold">CryptechTest</span>
-                <span className="text-xl mt-1">MineTest Server</span>
+                <span className="text-lg mt-1">MineTest Server</span>
               </div>
               <Image
                 alt="Avatar"
@@ -49,7 +52,7 @@ export default class Games extends Component<Props, State> {
                 <span className="text-2xl font-semibold">
                   CryptechCraft (CLOSED)
                 </span>
-                <span className="text-xl mt-1">Minecraft Server</span>
+                <span className="text-lg mt-1">Minecraft Server</span>
               </div>
               <Image
                 alt="Avatar"
@@ -70,7 +73,7 @@ export default class Games extends Component<Props, State> {
                 <span className="text-2xl font-semibold">
                   Zomboid on SCC.Tips
                 </span>
-                <span className="text-xl mt-1">Project Zomboid Server</span>
+                <span className="text-lg mt-1">Project Zomboid Server</span>
               </div>
               <Image
                 alt="Avatar"

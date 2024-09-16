@@ -99,7 +99,7 @@ const GitFeed: React.FC = () => {
                     <span className="font-medium">Type: </span>
                     <span>{event.type}</span>
                   </div>
-                  <div className="max-w-[3/4]">
+                  <div className="max-w-[3/4] hidden sm:block">
                     <span className="font-medium">Ref: </span>
                     <span>{event.payload.ref || "N/A"}</span>
                   </div>

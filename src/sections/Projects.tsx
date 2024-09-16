@@ -18,6 +18,9 @@ export default class Projects extends Component<Props, State> {
         className="relative mx-auto w-full max-w-7xl py-6 lg:px-0 !px-4"
       >
         <CtCustomSectionTitle>Featured Projects</CtCustomSectionTitle>
+        <div className="text-lg -mt-3 mb-4 text-gray-500">
+          Explore our standout projects that showcase our ultimate capabilities.
+        </div>
         <div className="flex flex-col gap-4 sm:flex-row items-center justify-between ">
           <Link
             className="relative max-w-[90%%] sm:max-w-[32%]"
@@ -30,7 +33,7 @@ export default class Projects extends Component<Props, State> {
               <CtCustomSplashBox className="absolute w-full h-full !z-10" />
               <div className="absolute flex flex-col bottom-4 left-4 z-10">
                 <span className="text-2xl font-semibold">MetriMask Mobile</span>
-                <span className="text-xl mt-1">Mobile wallet for Metrix</span>
+                <span className="text-lg mt-1">Mobile wallet for Metrix</span>
               </div>
               <Image
                 alt="Avatar"
@@ -49,7 +52,7 @@ export default class Projects extends Component<Props, State> {
               <CtCustomSplashBox className="absolute w-full h-full !z-10" />
               <div className="absolute flex flex-col bottom-4 left-4 z-10">
                 <span className="text-2xl font-semibold">metrix.place</span>
-                <span className="text-xl mt-1">Communial graffiti board</span>
+                <span className="text-lg mt-1">Communial graffiti board</span>
               </div>
               <Image
                 alt="Avatar"
@@ -68,7 +71,7 @@ export default class Projects extends Component<Props, State> {
               <CtCustomSplashBox className="absolute w-full h-full !z-10" />
               <div className="absolute flex flex-col bottom-4 left-4 z-10">
                 <span className="text-2xl font-semibold">Metrix LGP</span>
-                <span className="text-xl mt-1">
+                <span className="text-lg mt-1">
                   Metrix Liquid Governance Protocol
                 </span>
               </div>
