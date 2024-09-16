@@ -15,7 +15,7 @@ const CtCustomSplashBox = styled(Box)<BoxProps>(({ theme }) => ({
         : "linear-gradient(to top, #d9ecff 25%, transparent)",
     transition: "background 1s ease !important",
   },
-  borderLeft: "4px",
+  borderLeft: "5px",
   borderLeftStyle: "solid",
   borderLeftColor:
     theme.palette.mode === "dark"
