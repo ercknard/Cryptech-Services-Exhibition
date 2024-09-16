@@ -44,8 +44,8 @@ const Projects: React.FC = () => (
           href={project.href}
           target="_blank"
         >
-          <CtCustomBox>
-            <CtCustomSplashBox className="absolute w-full h-full !z-10" />
+          <CtCustomBox className="overflow-hidden">
+            <CtCustomSplashBox className="absolute w-full h-full z-10 pointer-events-none" />
             <div className="absolute flex flex-col bottom-4 left-4 z-10">
               <span className="text-2xl font-semibold">{project.title}</span>
               <span className="text-lg mt-1">{project.description}</span>
@@ -55,6 +55,7 @@ const Projects: React.FC = () => (
               src={project.imageSrc}
               width={1024}
               height={1024}
+              className="transition-transform duration-300 ease-in-out transform hover:scale-110"
             />
           </CtCustomBox>
         </Link>

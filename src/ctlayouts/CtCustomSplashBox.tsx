@@ -5,14 +5,14 @@ import { BoxProps } from "@mui/material";
 const CtCustomSplashBox = styled(Box)<BoxProps>(({ theme }) => ({
   background:
     theme.palette.mode === "dark"
-      ? "linear-gradient(to top, #0e2a4e, transparent)" // Dark mode background
-      : "linear-gradient(to top, #e8f3ff, transparent)", // Light mode background
+      ? "linear-gradient(to top, #1f5aa3 10%, transparent)" // Dark mode background
+      : "linear-gradient(to top, #b1d5ff 10%, transparent)", // Light mode background
 
   "&:hover": {
     background:
       theme.palette.mode === "dark"
-        ? "linear-gradient(to top, #0d3269 25%, transparent)"
-        : "linear-gradient(to top, #d9ecff 25%, transparent)",
+        ? "linear-gradient(to top, #0d3269 50%, transparent)"
+        : "linear-gradient(to top, #d9ecff 50%, transparent)",
     transition: "background 1s ease !important",
   },
   borderLeft: "5px",
