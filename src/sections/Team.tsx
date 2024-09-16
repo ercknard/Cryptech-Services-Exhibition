@@ -2,6 +2,7 @@ import React from "react";
 import CtCustomSectionTitle from "@/ctlayouts/CtCustomSectionTitle";
 import CtCustomBox from "@/ctlayouts/CtCustomBox";
 import CtCustomTooltip from "@/ctlayouts/CtCustomTooltip";
+import CtCustomSplashBox from "@/ctlayouts/CtCustomSplashBox";
 import Image from "next/image";
 
 interface TeamMember {
@@ -83,12 +84,20 @@ const Team: React.FC = () => (
                   alt={member.name}
                   style={{ width: "200px", height: "auto" }}
                 />
-                <div>{member.tooltipText}</div>
+                <div className="text-lg">{member.tooltipText}</div>
               </div>
             }
           >
-            <div className="relative max-w-[90%]">
+            <div className="relative overflow-hidden">
+              {/* <CtCustomSplashBox className="absolute w-full h-full z-10 pointer-events-none" /> */}
               <CtCustomBox className="xl:w-[297.21px] w-[230px] h-[120px]">
+                {/* <CtCustomBox className="xl:w-[297.21px] w-[230px] h-[294px]"> */}
+                {/* <img
+                  src={member.image}
+                  alt={member.name}
+                  style={{ width: "100%", height: "auto" }}
+                  className="transition-transform duration-300 ease-in-out transform hover:scale-110"
+                /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
                   <span className="text-2xl font-semibold">{member.name}</span>
                   <span className="text-lg mt-1">{member.role}</span>
