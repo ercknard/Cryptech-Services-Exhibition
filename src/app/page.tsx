@@ -8,10 +8,12 @@ import Team from "@/sections/Team";
 import Feeds from "@/sections/Feeds";
 import Footer from "@/sections/Footer";
 import CtCustomSection from "@/ctlayouts/CtCustomSection";
+import ScrollToTopButton from "@/components/ScrolltoTop";
 
 export default function Home() {
   return (
     <CtThemeLayout>
+      <ScrollToTopButton />
       <main>
         <Hero />
         <News />

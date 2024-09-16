@@ -15,7 +15,7 @@ const navigation = [
   { name: "News", href: "#news", current: false },
   { name: "Games", href: "#games", current: false },
   { name: "Projects", href: "#projects", current: false },
-  { name: "Profile", href: "#profile", current: false },
+  { name: "Team", href: "#team", current: false },
   { name: "Feeds", href: "#feeds", current: false },
 ];
 

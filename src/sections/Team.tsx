@@ -11,10 +11,10 @@ export default class Team extends Component<Props, State> {
   render() {
     return (
       <div
-        id="profile"
+        id="team"
         className="relative mx-auto w-full max-w-7xl py-6 lg:px-0 !px-4"
       >
-        <CtCustomSectionTitle>Meet the Team</CtCustomSectionTitle>
+        <CtCustomSectionTitle>Cryptech Members</CtCustomSectionTitle>
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-4 sm:flex-row items-center justify-between flex-wrap">
             <div className="relative max-w-[90%%] sm:max-w-[24%]">

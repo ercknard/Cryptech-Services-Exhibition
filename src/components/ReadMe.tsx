@@ -9,7 +9,7 @@ const ReadmePage = () => {
   useEffect(() => {
     const fetchReadme = async () => {
       const response = await fetch(
-        "https://raw.githubusercontent.com/ercknard/News/main/README.md"
+        "https://raw.githubusercontent.com/Cryptech-Services/README.md"
       );
       const text = await response.text();
       setContent(text);
