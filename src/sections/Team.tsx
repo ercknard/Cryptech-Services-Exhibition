@@ -88,7 +88,7 @@ const Team: React.FC = () => (
               </div>
             }
           >
-            <div className="relative overflow-hidden">
+            <div className="relative overflow-hidden !shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
               {/* <CtCustomSplashBox className="absolute w-full h-full z-10 pointer-events-none" /> */}
               <CtCustomBox className="xl:w-[297.21px] w-[230px] h-[120px]">
                 {/* <CtCustomBox className="xl:w-[297.21px] w-[230px] h-[294px]"> */}
