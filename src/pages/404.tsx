@@ -21,11 +21,11 @@ const Custom404 = () => {
         overflow: "hidden",
       }}
     >
-      <CtCustomHeroSmoke className="h-[50vh] w-full absolute" />
+      <CtCustomHeroSmoke className="h-[50vh] w-full absolute z-10" />
       <Typography variant="h1" component="h1" sx={{ fontSize: "4rem", mb: 2 }}>
         404
       </Typography>
-      <Typography variant="h6" component="p" sx={{ mb: 4 }}>
+      <Typography variant="h6" component="p" sx={{ mb: 2 }}>
         Oops! The page you&apos;re looking for doesn&apos;t exist.
       </Typography>
       <Button
