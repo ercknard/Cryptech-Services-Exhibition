@@ -13,7 +13,7 @@ export const lightTheme = createTheme({
     },
     background: {
       default: "#fbfdff",
-      paper: "#f0f6fb",
+      paper: "#e8f3ff",
     },
     text: {
       primary: "#01326a",
@@ -60,7 +60,7 @@ export const darkTheme = createTheme({
     },
     background: {
       default: "#12192b",
-      paper: "#0b1426",
+      paper: "#0e2a4e",
     },
     text: {
       primary: "#cbe3ff",

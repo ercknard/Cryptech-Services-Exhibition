@@ -9,8 +9,17 @@ import Feeds from "@/sections/Feeds";
 import Footer from "@/sections/Footer";
 import CtCustomSection from "@/ctlayouts/CtCustomSection";
 import ScrollToTopButton from "@/components/ScrolltoTop";
+import { useTheme } from "@mui/material/styles";
 
 export default function Home() {
+  const theme = useTheme(); // Get the current theme
+
+  // Determine the marquee background color based on the theme
+  const marqueeBgColor =
+    theme.palette.mode === "dark"
+      ? theme.palette.secondary.main
+      : theme.palette.secondary.main;
+
   return (
     <CtThemeLayout>
       <ScrollToTopButton />

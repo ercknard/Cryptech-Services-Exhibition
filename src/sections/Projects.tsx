@@ -49,12 +49,8 @@ const Projects: React.FC = () => (
           href={project.href}
           target="_blank"
         >
-          <CtCustomBox className="overflow-hidden">
-            <CtCustomSplashBox className="absolute w-full h-full z-10 pointer-events-none" />
-            <div className="absolute flex flex-col bottom-4 left-4 z-10">
-              <span className="text-2xl font-semibold">{project.title}</span>
-              <span className="text-lg mt-1">{project.description}</span>
-            </div>
+          <CtCustomBox className="relative overflow-hidden">
+            <CtCustomSplashBox className="absolute w-full h-full !z-10 pointer-events-none" />
             <Image
               alt={project.title}
               src={project.imageSrc}
@@ -62,6 +58,15 @@ const Projects: React.FC = () => (
               height={1024}
               className="transition-transform duration-300 ease-in-out transform hover:scale-110"
             />
+          </CtCustomBox>
+          <CtCustomBox
+            className="flex flex-col p-4 !z-30"
+            style={{
+              fontFamily: "'Squada One', sans-serif",
+            }}
+          >
+            <span className="text-4xl font-based">{project.title}</span>
+            <span className="text-xl mt-1">{project.description}</span>
           </CtCustomBox>
         </Link>
       ))}

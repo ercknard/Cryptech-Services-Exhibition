@@ -19,7 +19,7 @@ const Hero: React.FC = () => {
   return (
     <div>
       {/* <CtCustomHeroBox /> */}
-      <CtCustomHeroSmoke className="h-[50vh] w-full absolute" />
+      <CtCustomHeroSmoke className="h-[60vh] w-full absolute" />
       {/* <HeroSwipper /> */}
       <div
         data-aos="fade"
