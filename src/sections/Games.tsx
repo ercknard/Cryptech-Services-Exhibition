@@ -59,14 +59,16 @@ const Games: React.FC = () => (
               className="transition-transform duration-300 ease-in-out transform hover:scale-110"
             />
           </CtCustomBox>
-          <CtCustomBox
-            className="flex flex-col p-4 !z-30 rounded-bl-lg rounded-br-lg"
-            style={{
-              fontFamily: "'Squada One', sans-serif",
-            }}
-          >
-            <span className="text-4xl font-based">{game.title}</span>
-            <span className="text-xl mt-1">{game.subtitle}</span>
+          <CtCustomBox className="flex flex-col p-4 !z-30 rounded-bl-lg rounded-br-lg">
+            <span
+              className="text-4xl font-based "
+              style={{
+                fontFamily: "'Squada One', sans-serif",
+              }}
+            >
+              {game.title}
+            </span>
+            <span className="text-lg mt-1">{game.subtitle}</span>
           </CtCustomBox>
         </Link>
       ))}

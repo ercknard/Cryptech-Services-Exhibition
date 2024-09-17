@@ -104,7 +104,14 @@ const Team: React.FC = () => (
                   className="transition-transform duration-300 ease-in-out transform hover:scale-110"
                 /> */}
                 <div className="absolute flex flex-col bottom-4 left-4 z-10">
-                  <span className="text-2xl font-semibold">{member.name}</span>
+                  <span
+                    className="text-4xl font-based"
+                    style={{
+                      fontFamily: "'Squada One', sans-serif",
+                    }}
+                  >
+                    {member.name}
+                  </span>
                   <span className="text-lg mt-1">{member.role}</span>
                 </div>
               </CtCustomBox>

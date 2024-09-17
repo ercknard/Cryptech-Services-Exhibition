@@ -59,14 +59,16 @@ const Projects: React.FC = () => (
               className="transition-transform duration-300 ease-in-out transform hover:scale-110"
             />
           </CtCustomBoxSecondary>
-          <CtCustomBoxSecondary
-            className="flex flex-col p-4 !z-30 rounded-bl-lg rounded-br-lg"
-            style={{
-              fontFamily: "'Squada One', sans-serif",
-            }}
-          >
-            <span className="text-4xl font-based">{project.title}</span>
-            <span className="text-xl mt-1">{project.description}</span>
+          <CtCustomBoxSecondary className="flex flex-col p-4 !z-30 rounded-bl-lg rounded-br-lg">
+            <span
+              className="text-4xl font-based"
+              style={{
+                fontFamily: "'Squada One', sans-serif",
+              }}
+            >
+              {project.title}
+            </span>
+            <span className="text-lg mt-1">{project.description}</span>
           </CtCustomBoxSecondary>
         </Link>
       ))}
