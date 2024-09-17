@@ -13,11 +13,7 @@ const News: React.FC = () => (
     <div className="text-lg -mt-3 mb-4 text-gray-500">
       Get in touch with us!
     </div>
-    <CtCustomBoxNews
-      data-aos="fade"
-      data-aos-duration="3000"
-      data-aos-anchor-placement="top-bottom"
-    >
+    <CtCustomBoxNews>
       <ReadmePage />
     </CtCustomBoxNews>
   </div>
