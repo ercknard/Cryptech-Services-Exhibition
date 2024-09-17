@@ -59,22 +59,3 @@ html {
   margin-left: 0.5rem;
   margin-right: 0.25rem;
 }
-
-::-webkit-scrollbar {
-  width: 5px;
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-}
-
-/* Track */
-::-webkit-scrollbar-track {
-  background: #4d3b51;
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: #b28eb2;
-  border-radius: 10px;
-}
