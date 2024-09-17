@@ -51,11 +51,11 @@ const Hero: React.FC = () => {
           <div>❖</div>
           <div>PROJECT ZOMBOID ON SCC.TIPS</div>
           <div>❖</div>
-          {/* <div>CRYPTECH SERVICES</div>
-          <div>❖</div>
-          <div>CRYPTECHCRAFT</div>
+          <div>CRYPTECH SERVICES</div>
           <div>❖</div>
           <div>CRYPTECHTEST</div>
+          <div>❖</div>
+          {/* <div>CRYPTECHTEST</div>
           <div>❖</div>
           <div>PROJECT ZOMBOID ON SCC.TIPS</div>
           <div>❖</div> */}
@@ -79,11 +79,11 @@ const Hero: React.FC = () => {
           <div>❖</div>
           <div>PROJECT ZOMBOID ON SCC.TIPS</div>
           <div>❖</div>
-          {/* <div>CRYPTECH SERVICES</div>
-          <div>❖</div>
-          <div>CRYPTECHCRAFT</div>
+          <div>CRYPTECH SERVICES</div>
           <div>❖</div>
           <div>CRYPTECHTEST</div>
+          <div>❖</div>
+          {/* <div>CRYPTECHTEST</div>
           <div>❖</div>
           <div>PROJECT ZOMBOID ON SCC.TIPS</div>
           <div>❖</div> */}
