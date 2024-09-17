@@ -1,10 +1,10 @@
-// pages/404.tsx
-import { Box, Typography, Button } from "@mui/material";
+import { Box, Typography, Button, useTheme } from "@mui/material";
 import { useRouter } from "next/router";
 import CtCustomHeroSmoke from "@/ctlayouts/CtCustomHeroSmoke";
 
 const Custom404 = () => {
   const router = useRouter();
+  const theme = useTheme(); // Get the theme object
 
   return (
     <Box
@@ -15,8 +15,10 @@ const Custom404 = () => {
         justifyContent: "center",
         height: "100vh",
         textAlign: "center",
-        backgroundColor: "#f5f5f5",
+        backgroundColor: theme.palette.background.default, // Use theme's background color
         padding: 3,
+        position: "relative",
+        overflow: "hidden",
       }}
     >
       <CtCustomHeroSmoke className="h-[50vh] w-full absolute" />
