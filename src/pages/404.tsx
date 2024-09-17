@@ -1,6 +1,7 @@
 // pages/404.tsx
 import { Box, Typography, Button } from "@mui/material";
 import { useRouter } from "next/router";
+import CtCustomHeroSmoke from "@/ctlayouts/CtCustomHeroSmoke";
 
 const Custom404 = () => {
   const router = useRouter();
@@ -18,6 +19,7 @@ const Custom404 = () => {
         padding: 3,
       }}
     >
+      <CtCustomHeroSmoke className="h-[50vh] w-full absolute" />
       <Typography variant="h1" component="h1" sx={{ fontSize: "4rem", mb: 2 }}>
         404
       </Typography>
