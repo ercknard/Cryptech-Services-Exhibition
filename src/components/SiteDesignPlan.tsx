@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 
 const projectColors = [
   {
@@ -67,7 +67,7 @@ const ColorSection: React.FC<{ title: string; colors: string[] }> = ({
   title,
   colors,
 }) => (
-  <div className="flex items-center w-full gap-2 mb-4">
+  <div className="flex items-center w-full gap-2 mb-10">
     <div className="text-xl">{title} :</div>
     {colors.map((color, index) => (
       <div
@@ -79,114 +79,88 @@ const ColorSection: React.FC<{ title: string; colors: string[] }> = ({
   </div>
 );
 
-const SiteDesignPlan: React.FC = () => (
-  <div className="relative mx-auto w-full max-w-7xl py-6 lg:px-0 !px-4">
-    <div className="text-xl mb-4">Technical Colors :</div>
-    <div className="w-1/2 flex justify-between mb-10 ml-auto mr-auto">
-      <div
-        className="w-[30%] h-[50px] rounded text-center"
-        style={{ backgroundColor: "#0080ff" }}
-      >
-        Accent
-      </div>
-      <div
-        className="w-[30%] h-[50px] rounded text-center"
-        style={{ backgroundColor: "#8b8d98" }}
-      >
-        Primary
-      </div>
-      <div
-        className="w-[30%] h-[50px] rounded text-center"
-        style={{ backgroundColor: "#12192b" }}
-      >
-        Background
-      </div>
-    </div>
+const SiteDesignPlan: React.FC = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-    <div className="text-2xl font-semibold mb-10">
-      Technical Colors (Dark MODE) :
-    </div>
-    {projectColors.map((colors, index) => (
-      <div key={index} className="relative mb-2">
-        <ColorSection
-          title="Backgrounds"
-          colors={[
-            colors.AccentbackgroundColor1,
-            colors.AccentbackgroundColor2,
-          ]}
-        />
-        <ColorSection
-          title="Interactive Components"
-          colors={[
-            colors.AccentinteractivecomponentsColor1,
-            colors.AccentinteractivecomponentsColor2,
-            colors.AccentinteractivecomponentsColor3,
-          ]}
-        />
-        <ColorSection
-          title="Border and Separators"
-          colors={[
-            colors.AccentbordersseparatorsColor1,
-            colors.AccentbordersseparatorsColor2,
-            colors.AccentbordersseparatorsColor3,
-          ]}
-        />
-        <ColorSection
-          title="Solid Colors"
-          colors={[colors.AccentsolidColor1, colors.AccentsolidColor2]}
-        />
-        <ColorSection
-          title="Accessible Text Colors"
-          colors={[
-            colors.AccentaccessibletextColor1,
-            colors.AccentaccessibletextColor2,
-          ]}
-        />
-      </div>
-    ))}
+  const toggleTheme = () => setIsDarkMode(!isDarkMode);
 
-    <div className="text-2xl font-semibold mb-10">
-      Technical Colors (Light MODE) :
-    </div>
-    {projectColorsLight.map((colors, index) => (
-      <div key={index} className="relative mb-2">
-        <ColorSection
-          title="Backgrounds"
-          colors={[
-            colors.AccentbackgroundColor1,
-            colors.AccentbackgroundColor2,
-          ]}
-        />
-        <ColorSection
-          title="Interactive Components"
-          colors={[
-            colors.AccentinteractivecomponentsColor1,
-            colors.AccentinteractivecomponentsColor2,
-            colors.AccentinteractivecomponentsColor3,
-          ]}
-        />
-        <ColorSection
-          title="Border and Separators"
-          colors={[
-            colors.AccentbordersseparatorsColor1,
-            colors.AccentbordersseparatorsColor2,
-            colors.AccentbordersseparatorsColor3,
-          ]}
-        />
-        <ColorSection
-          title="Solid Colors"
-          colors={[colors.AccentsolidColor1, colors.AccentsolidColor2]}
-        />
-        <ColorSection
-          title="Accessible Text Colors"
-          colors={[
-            colors.AccentaccessibletextColor1,
-            colors.AccentaccessibletextColor2,
-          ]}
-        />
+  return (
+    <div className="relative mx-auto w-full max-w-7xl py-6 lg:px-0 !px-4">
+      <button
+        onClick={toggleTheme}
+        className="mb-6 px-4 py-2 bg-gray-800 text-white rounded"
+      >
+        Toggle to {isDarkMode ? "Light" : "Dark"} Mode
+      </button>
+
+      <div className="text-xl mb-4">Technical Colors :</div>
+      <div className="w-1/2 flex justify-between mb-10 ml-auto mr-auto">
+        <div
+          className="w-[30%] h-[50px] rounded text-center"
+          style={{ backgroundColor: "#0080ff" }}
+        >
+          Accent
+        </div>
+        <div
+          className="w-[30%] h-[50px] rounded text-center"
+          style={{ backgroundColor: "#8b8d98" }}
+        >
+          Primary
+        </div>
+        <div
+          className="w-[30%] h-[50px] rounded text-center"
+          style={{ backgroundColor: "#12192b" }}
+        >
+          Background
+        </div>
       </div>
-    ))}
-  </div>
-);
+
+      <div className="text-2xl font-semibold mb-10">
+        Technical Colors ({isDarkMode ? "Dark" : "Light"} MODE) :
+      </div>
+
+      {(isDarkMode ? projectColors : projectColorsLight).map(
+        (colors, index) => (
+          <div key={index} className="relative mb-2">
+            <ColorSection
+              title="Backgrounds"
+              colors={[
+                colors.AccentbackgroundColor1,
+                colors.AccentbackgroundColor2,
+              ]}
+            />
+            <ColorSection
+              title="Interactive Components"
+              colors={[
+                colors.AccentinteractivecomponentsColor1,
+                colors.AccentinteractivecomponentsColor2,
+                colors.AccentinteractivecomponentsColor3,
+              ]}
+            />
+            <ColorSection
+              title="Border and Separators"
+              colors={[
+                colors.AccentbordersseparatorsColor1,
+                colors.AccentbordersseparatorsColor2,
+                colors.AccentbordersseparatorsColor3,
+              ]}
+            />
+            <ColorSection
+              title="Solid Colors"
+              colors={[colors.AccentsolidColor1, colors.AccentsolidColor2]}
+            />
+            <ColorSection
+              title="Accessible Text Colors"
+              colors={[
+                colors.AccentaccessibletextColor1,
+                colors.AccentaccessibletextColor2,
+              ]}
+            />
+          </div>
+        )
+      )}
+    </div>
+  );
+};
 
 export default SiteDesignPlan;
