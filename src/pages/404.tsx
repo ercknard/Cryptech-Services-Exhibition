@@ -15,7 +15,7 @@ const Custom404 = () => {
         justifyContent: "center",
         height: "100vh",
         textAlign: "center",
-        backgroundColor: theme.palette.background.default, // Use theme's background color
+        backgroundColor: theme.palette.background.default, // Already based on theme
         padding: 3,
         position: "relative",
         overflow: "hidden",

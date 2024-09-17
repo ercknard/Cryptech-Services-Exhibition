@@ -1,6 +1,6 @@
 import { createTheme } from "@mui/material/styles";
-import "@fontsource/squada-one"; // Defaults to weight 400
-import "@fontsource/squada-one/400.css"; // Specify weight
+import "@fontsource/squada-one";
+import "@fontsource/squada-one/400.css";
 
 export const lightTheme = createTheme({
   palette: {
@@ -21,6 +21,27 @@ export const lightTheme = createTheme({
     h6: {
       fontFamily: "'Squada One', sans-serif",
       fontSize: "4rem",
+    },
+  },
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          "&::-webkit-scrollbar": {
+            width: "12px",
+          },
+          "&::-webkit-scrollbar-track": {
+            background: "#f0f6fb",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#01326a",
+            borderRadius: "6px",
+          },
+          "&::-webkit-scrollbar-thumb:hover": {
+            background: "#0b1a2e",
+          },
+        },
+      },
     },
   },
 });
@@ -46,13 +67,25 @@ export const darkTheme = createTheme({
       fontSize: "4rem",
     },
   },
-  //   components: {
-  //     MuiCssBaseline: {
-  //       styleOverrides: {
-  //         body: {
-  //           background: "linear-gradient(to bottom, #033269, #12192b)",
-  //         },
-  //       },
-  //     },
-  //   },
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          "&::-webkit-scrollbar": {
+            width: "5px",
+          },
+          "&::-webkit-scrollbar-track": {
+            background: "#0b1426",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#cbe3ff",
+            borderRadius: "6px",
+          },
+          "&::-webkit-scrollbar-thumb:hover": {
+            background: "#aab8d8",
+          },
+        },
+      },
+    },
+  },
 });
