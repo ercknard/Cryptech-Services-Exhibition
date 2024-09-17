@@ -114,7 +114,7 @@ const GitFeedCommits: React.FC = () => {
     <div>
       <ul className="relative flex flex-col gap-4">
         {commits.map((commit) => (
-          <li className="relative !min-w-[20%]" key={commit.sha}>
+          <li className="relative !min-w-[20%] rounded-lg" key={commit.sha}>
             <Link href={commit.html_url} target="_blank">
               <CtCustomBoxGIt>
                 <div className="absolute right-4 top-4 mb-4">

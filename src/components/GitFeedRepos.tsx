@@ -79,7 +79,7 @@ const GitFeedRepos: React.FC = () => {
     <div>
       <ul className="relative flex flex-col gap-4">
         {repos.map((repo) => (
-          <li className="relative !min-w-[20%]" key={repo.name}>
+          <li className="relative !min-w-[20%] rounded-lg" key={repo.name}>
             <Link href={repo.html_url} target="_blank">
               <CtCustomBoxGIt>
                 <div>

@@ -72,7 +72,7 @@ const GitFeed: React.FC = () => {
     <div>
       <ul className="relative flex flex-col gap-4">
         {events.map((event) => (
-          <li className="relative !min-w-[20%]" key={event.id}>
+          <li className="relative !min-w-[20%] rounded-lg" key={event.id}>
             <Link
               href={`https://github.com/${event.repo.name}`}
               target="_blank"

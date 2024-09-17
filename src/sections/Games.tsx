@@ -49,7 +49,7 @@ const Games: React.FC = () => (
           href={game.href}
           target="_blank"
         >
-          <CtCustomBox className="relative overflow-hidden">
+          <CtCustomBox className="relative overflow-hidden rounded-tl-lg rounded-tr-lg">
             <CtCustomSplashBox className="absolute w-full h-full !z-10 pointer-events-none" />
             <Image
               alt={game.title}
@@ -60,7 +60,7 @@ const Games: React.FC = () => (
             />
           </CtCustomBox>
           <CtCustomBox
-            className="flex flex-col p-4 !z-30"
+            className="flex flex-col p-4 !z-30 rounded-bl-lg rounded-br-lg"
             style={{
               fontFamily: "'Squada One', sans-serif",
             }}

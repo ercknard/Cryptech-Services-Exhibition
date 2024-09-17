@@ -2,7 +2,7 @@
 import React from "react";
 import CtCustomSectionTitle from "@/ctlayouts/CtCustomSectionTitle";
 import CtCustomSplashBox from "@/ctlayouts/CtCustomSplashBox";
-import CtCustomBox from "@/ctlayouts/CtCustomBox";
+import CtCustomBoxSecondary from "@/ctlayouts/CtCustomBoxSecondary";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -49,7 +49,7 @@ const Projects: React.FC = () => (
           href={project.href}
           target="_blank"
         >
-          <CtCustomBox className="relative overflow-hidden">
+          <CtCustomBoxSecondary className="relative overflow-hidden rounded-tl-lg rounded-tr-lg">
             <CtCustomSplashBox className="absolute w-full h-full !z-10 pointer-events-none" />
             <Image
               alt={project.title}
@@ -58,16 +58,16 @@ const Projects: React.FC = () => (
               height={1024}
               className="transition-transform duration-300 ease-in-out transform hover:scale-110"
             />
-          </CtCustomBox>
-          <CtCustomBox
-            className="flex flex-col p-4 !z-30"
+          </CtCustomBoxSecondary>
+          <CtCustomBoxSecondary
+            className="flex flex-col p-4 !z-30 rounded-bl-lg rounded-br-lg"
             style={{
               fontFamily: "'Squada One', sans-serif",
             }}
           >
             <span className="text-4xl font-based">{project.title}</span>
             <span className="text-xl mt-1">{project.description}</span>
-          </CtCustomBox>
+          </CtCustomBoxSecondary>
         </Link>
       ))}
     </div>
