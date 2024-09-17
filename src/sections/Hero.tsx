@@ -25,7 +25,7 @@ const Hero: React.FC = () => {
         data-aos="fade"
         data-aos-duration="3000"
         data-aos-anchor-placement="top-bottom"
-        className="relative min-h-[50vh] max-w-7xl !flex flex-col items-center justify-center mx-auto z-10 lg:px-0 px-4"
+        className="relative min-h-[60vh] max-w-7xl !flex flex-col items-center justify-center mx-auto z-10 lg:px-0 px-4"
       >
         <CtCustomTitle
           variant="h6"
@@ -51,14 +51,14 @@ const Hero: React.FC = () => {
           <div>❖</div>
           <div>PROJECT ZOMBOID ON SCC.TIPS</div>
           <div>❖</div>
-          <div>CRYPTECH SERVICES</div>
+          {/* <div>CRYPTECH SERVICES</div>
           <div>❖</div>
           <div>CRYPTECHCRAFT</div>
           <div>❖</div>
           <div>CRYPTECHTEST</div>
           <div>❖</div>
           <div>PROJECT ZOMBOID ON SCC.TIPS</div>
-          <div>❖</div>
+          <div>❖</div> */}
         </Marquee>
       </div>
     </div>
