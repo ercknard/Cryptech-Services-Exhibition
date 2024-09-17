@@ -69,3 +69,11 @@ html {
   justify-content: space-between !important;
   min-width: 100vw !important;
 }
+
+.to-right {
+  transform: skewY(-2.5deg) !important;
+}
+
+.to-left {
+  transform: skewY(2.5deg) !important;
+}

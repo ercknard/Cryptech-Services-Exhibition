@@ -34,13 +34,41 @@ const Hero: React.FC = () => {
           <span className="text-8xl"> ❖ </span> CRYPTECH SERVICES EXHIBITION
         </CtCustomTitle>
         <Marquee
-          className="!absolute !w-[calc(100vw-5px)] bottom-0 text-4xl font-bold flex !justify-between py-2"
+          className="to-left !absolute !w-[calc(100vw-5px)] bottom-0 text-4xl font-bold flex !justify-between py-2"
           style={{
             fontFamily: "'Squada One', sans-serif",
             backgroundColor: marqueeBgColor, // Apply the theme-based background color
           }}
           speed={50}
           direction="left"
+        >
+          <div> </div>
+          <div>CRYPTECH SERVICES</div>
+          <div>❖</div>
+          <div>CRYPTECHCRAFT</div>
+          <div>❖</div>
+          <div>CRYPTECHTEST</div>
+          <div>❖</div>
+          <div>PROJECT ZOMBOID ON SCC.TIPS</div>
+          <div>❖</div>
+          {/* <div>CRYPTECH SERVICES</div>
+          <div>❖</div>
+          <div>CRYPTECHCRAFT</div>
+          <div>❖</div>
+          <div>CRYPTECHTEST</div>
+          <div>❖</div>
+          <div>PROJECT ZOMBOID ON SCC.TIPS</div>
+          <div>❖</div> */}
+        </Marquee>
+
+        <Marquee
+          className="to-right !absolute !w-[calc(100vw-5px)] bottom-0 text-4xl font-bold flex !justify-between py-2"
+          style={{
+            fontFamily: "'Squada One', sans-serif",
+            backgroundColor: marqueeBgColor, // Apply the theme-based background color
+          }}
+          speed={50}
+          direction="right"
         >
           <div> </div>
           <div>CRYPTECH SERVICES</div>
