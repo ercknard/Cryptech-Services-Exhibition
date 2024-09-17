@@ -59,7 +59,7 @@ const Projects: React.FC = () => (
               className="transition-transform duration-300 ease-in-out transform hover:scale-110"
             />
           </CtCustomBoxSecondary>
-          <CtCustomBoxSecondary className="flex flex-col p-4 !z-30 rounded-bl-lg rounded-br-lg">
+          <CtCustomBoxSecondary className="flex flex-col p-4 !z-30 rounded-bl-lg rounded-br-lg !shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
             <span
               className="text-4xl font-based"
               style={{
