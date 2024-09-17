@@ -36,7 +36,12 @@ const Projects: React.FC = () => (
     <div className="text-lg -mt-3 mb-4 text-gray-500">
       Explore our standout projects that showcase our ultimate capabilities.
     </div>
-    <div className="flex flex-col gap-4 sm:flex-row items-center justify-between">
+    <div
+      data-aos="fade"
+      data-aos-duration="3000"
+      data-aos-anchor-placement="top-bottom"
+      className="flex flex-col gap-4 sm:flex-row items-center justify-between"
+    >
       {projectData.map((project, index) => (
         <Link
           key={index}

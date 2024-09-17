@@ -73,7 +73,12 @@ const Team: React.FC = () => (
       Meet the talented team behind our innovative solutions.
     </div>
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-4 sm:flex-row items-center justify-between flex-wrap">
+      <div
+        data-aos="fade"
+        data-aos-duration="3000"
+        data-aos-anchor-placement="top-bottom"
+        className="flex flex-col gap-4 sm:flex-row items-center justify-between flex-wrap"
+      >
         {teamMembers.map((member) => (
           <CtCustomTooltip
             key={member.name}

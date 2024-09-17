@@ -59,3 +59,13 @@ html {
   margin-left: 0.5rem;
   margin-right: 0.25rem;
 }
+.rfm-marquee {
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+.rfm-initial-child-container {
+  display: flex !important;
+  justify-content: space-between !important;
+  min-width: 100vw !important;
+}

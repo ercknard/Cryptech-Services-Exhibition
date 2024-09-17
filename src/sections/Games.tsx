@@ -36,7 +36,12 @@ const Games: React.FC = () => (
     <div className="text-lg -mt-3 mb-4 text-gray-500">
       Come play with us and join the fun!
     </div>
-    <div className="flex flex-col gap-4 sm:flex-row items-center justify-between">
+    <div
+      data-aos="fade"
+      data-aos-duration="3000"
+      data-aos-anchor-placement="top-bottom"
+      className="flex flex-col gap-4 sm:flex-row items-center justify-between"
+    >
       {gameData.map((game, index) => (
         <Link
           key={index}

@@ -8,6 +8,9 @@ export const lightTheme = createTheme({
     primary: {
       main: "#01326a",
     },
+    secondary: {
+      main: "#d4e6fd",
+    },
     background: {
       default: "#fbfdff",
       paper: "#f0f6fb",
@@ -51,6 +54,9 @@ export const darkTheme = createTheme({
     mode: "dark",
     primary: {
       main: "#cbe3ff",
+    },
+    secondary: {
+      main: "#1b3658",
     },
     background: {
       default: "#12192b",

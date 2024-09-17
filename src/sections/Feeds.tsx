@@ -66,10 +66,22 @@ const BasicTabs: React.FC = () => {
             {/* <Tab label="Repositories" id="simple-tab-2" aria-controls="simple-tabpanel-2" /> */}
           </Tabs>
         </Box>
-        <CustomTabPanel value={value} index={0}>
+        <CustomTabPanel
+          data-aos="fade"
+          data-aos-duration="3000"
+          data-aos-anchor-placement="top-bottom"
+          value={value}
+          index={0}
+        >
           <GitFeed />
         </CustomTabPanel>
-        <CustomTabPanel value={value} index={1}>
+        <CustomTabPanel
+          data-aos="fade"
+          data-aos-duration="3000"
+          data-aos-anchor-placement="top-bottom"
+          value={value}
+          index={1}
+        >
           <GitFeedCommits />
         </CustomTabPanel>
         {/* <CustomTabPanel value={value} index={2}>
