@@ -77,3 +77,10 @@ html {
 .to-left {
   transform: skewY(2.5deg) !important;
 }
+
+@media screen and (max-width: 768px) {
+  [data-aos^="fade"][data-aos^="fade"] {
+    opacity: 100 !important;
+    transition-property: opacity, transform;
+  }
+}

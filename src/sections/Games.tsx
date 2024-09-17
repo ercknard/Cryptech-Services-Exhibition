@@ -40,7 +40,7 @@ const Games: React.FC = () => (
       data-aos="fade"
       data-aos-duration="3000"
       data-aos-anchor-placement="top-bottom"
-      className="flex flex-col gap-4 sm:flex-row items-center justify-between"
+      className="flex flex-col gap-6 sm:gap-4 sm:flex-row items-center justify-between"
     >
       {gameData.map((game, index) => (
         <Link
