@@ -24,13 +24,17 @@ export default function Home() {
     <CtThemeLayout>
       <ScrollToTopButton />
       <main>
-        <Hero />
+        <div className="hero">
+          <Hero />
+        </div>
         <News />
         <CtCustomSection className="!pb-8 !mt-8">
           <Games />
         </CtCustomSection>
-        <Projects />
-        <CtCustomSection className="!pb-8 !mt-8">
+        <div className="projects !pb-8">
+          <Projects />
+        </div>
+        <CtCustomSection className="!pb-8">
           <Team />
         </CtCustomSection>
         <Feeds />

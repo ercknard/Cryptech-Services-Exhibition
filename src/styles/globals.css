@@ -84,3 +84,11 @@ html {
     transition-property: opacity, transform;
   }
 }
+
+.projects {
+  background-image: url(/images/ttten.svg) !important;
+}
+
+.hero {
+  background-image: url(/images/tttenhero.svg) !important;
+}
