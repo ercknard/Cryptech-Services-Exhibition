@@ -21,7 +21,6 @@ const Custom404 = () => {
         overflow: "hidden",
       }}
     >
-      <CtCustomHeroSmoke className="h-[50vh] w-full absolute z-10" />
       <Typography variant="h1" component="h1" sx={{ fontSize: "4rem", mb: 2 }}>
         404
       </Typography>
