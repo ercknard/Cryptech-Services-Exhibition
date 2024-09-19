@@ -58,16 +58,18 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
                   height={75}
                   className="h-8 w-auto"
                 /> */}
-                <div
-                  className={`absolute text-4xl transition-colors duration-100 ease-in-out ${
-                    isDarkMode ? "text-[#d9ecff]" : "text-[#033269]"
-                  }`}
-                >
-                  ❖
-                </div>
-                <div className="text-xl font-semibold ml-9">
-                  Cryptech Services
-                </div>
+                <Link href="#" className="flex items-center">
+                  <div
+                    className={`absolute text-4xl transition-colors duration-100 ease-in-out ${
+                      isDarkMode ? "text-[#d9ecff]" : "text-[#033269]"
+                    }`}
+                  >
+                    ❖
+                  </div>
+                  <div className="text-xl font-semibold ml-9">
+                    Cryptech Services
+                  </div>
+                </Link>
               </div>
               <div className="hidden sm:ml-6 sm:block">
                 <div className="flex space-x-4">
