@@ -14,10 +14,12 @@ import Marquee from "react-fast-marquee";
 
 import CtCustomHeroSmoke from "@/ctlayouts/CtCustomHeroSmoke";
 import CtCustomTitle from "@/ctlayouts/CtCustomTitle";
+import { keyframes } from "@mui/system";
 
 export default function Hero() {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
+  const accent = theme.palette.primary.main;
 
   const profileImage = isDark
     ? "/images/joshua-dark.jpg"
@@ -52,6 +54,24 @@ export default function Hero() {
     },
   ];
 
+  const floatDown = keyframes`
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+`;
+
+  const arrowBounce = keyframes`
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+`;
+
   const accentGradient = `linear-gradient(110deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`;
 
   return (
@@ -70,24 +90,329 @@ export default function Hero() {
         pt: { xs: 14, md: 16, lg: 12 },
         pb: { xs: 8, md: 10 },
         isolation: "isolate",
+
+        // Futuristic neon border
+        borderBottom: `1px solid ${alpha(theme.palette.primary.main, 0.45)}`,
+        boxShadow: `
+    0 1px 0 ${alpha(theme.palette.secondary.main, 0.25)},
+    0 12px 40px ${alpha(theme.palette.primary.main, 0.12)}
+  `,
+
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          bottom: 0,
+          left: "8%",
+          width: "84%",
+          height: "1px",
+          background: `linear-gradient(
+      90deg,
+      transparent,
+      ${theme.palette.primary.main},
+      ${theme.palette.secondary.main},
+      ${theme.palette.primary.main},
+      transparent
+    )`,
+          boxShadow: `0 0 12px ${alpha(theme.palette.primary.main, 0.8)}`,
+          zIndex: 5,
+          pointerEvents: "none",
+        },
       }}
     >
-      {/* BACKGROUND GRID */}
+      {/* FUTURISTIC HUD / SVG BACKGROUND */}
       <Box
+        component="svg"
+        viewBox="0 0 1600 1000"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
         sx={{
           position: "absolute",
           inset: 0,
+          width: "100vw",
+          height: "auto",
+          paddingTop: "64px",
           zIndex: -3,
-          opacity: isDark ? 0.25 : 0.25,
-          backgroundImage: `
-            linear-gradient(${alpha(theme.palette.text.primary, 0.12)} 1px, transparent 1px),
-            linear-gradient(90deg, ${alpha(theme.palette.text.primary, 0.12)} 1px, transparent 1px)
-          `,
-          backgroundSize: "55px 55px",
-          maskImage: "linear-gradient(to bottom, black 0%, transparent 90%)",
+          opacity: isDark ? 0.2 : 0.4,
           pointerEvents: "none",
+          overflow: "visible",
+
+          "& .hero-orbit": {
+            transformOrigin: "800px 500px",
+            animation: "heroOrbit 45s linear infinite",
+          },
+
+          "& .hero-orbit-reverse": {
+            transformOrigin: "800px 500px",
+            animation: "heroOrbitReverse 60s linear infinite",
+          },
+
+          "& .hero-pulse": {
+            animation: "heroPulse 3s ease-in-out infinite",
+          },
+
+          "& .hero-scan": {
+            animation: "heroScan 9s ease-in-out infinite",
+          },
+
+          "@keyframes heroOrbit": {
+            "0%": { transform: "rotate(0deg)" },
+            "100%": { transform: "rotate(360deg)" },
+          },
+
+          "@keyframes heroOrbitReverse": {
+            "0%": { transform: "rotate(360deg)" },
+            "100%": { transform: "rotate(0deg)" },
+          },
+
+          "@keyframes heroPulse": {
+            "0%, 100%": { opacity: 0.25 },
+            "50%": { opacity: 0.9 },
+          },
+
+          "@keyframes heroScan": {
+            "0%, 100%": { transform: "translateY(-120px)", opacity: 0 },
+            "20%, 80%": { opacity: 0.45 },
+            "50%": { transform: "translateY(1000px)", opacity: 0 },
+          },
+
+          "@media (prefers-reduced-motion: reduce)": {
+            "& .hero-orbit, & .hero-orbit-reverse, & .hero-pulse, & .hero-scan":
+              {
+                animation: "none",
+              },
+          },
         }}
-      />
+      >
+        <defs>
+          {/* TECH GRID */}
+          <pattern
+            id="heroTechGrid"
+            width="50"
+            height="50"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M 50 0 L 0 0 0 50"
+              fill="none"
+              stroke={theme.palette.primary.main}
+              strokeWidth="0.7"
+              opacity="0.2"
+            />
+            <circle
+              cx="0"
+              cy="0"
+              r="1.5"
+              fill={theme.palette.primary.main}
+              opacity="0.6"
+            />
+          </pattern>
+
+          {/* RADIAL GLOW */}
+          <radialGradient id="heroRadialGlow">
+            <stop
+              offset="0%"
+              stopColor={theme.palette.primary.main}
+              stopOpacity={isDark ? "0.2" : "0.13"}
+            />
+            <stop
+              offset="55%"
+              stopColor={theme.palette.secondary.main}
+              stopOpacity="0.05"
+            />
+            <stop offset="100%" stopColor="transparent" stopOpacity="0" />
+          </radialGradient>
+
+          {/* FADED LINE */}
+          <linearGradient id="heroLineGradient">
+            <stop
+              offset="0%"
+              stopColor={theme.palette.primary.main}
+              stopOpacity="0"
+            />
+            <stop
+              offset="50%"
+              stopColor={theme.palette.primary.main}
+              stopOpacity="0.8"
+            />
+            <stop
+              offset="100%"
+              stopColor={theme.palette.primary.main}
+              stopOpacity="0"
+            />
+          </linearGradient>
+
+          {/* SCANNING LIGHT */}
+          <linearGradient id="heroScanGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop
+              offset="0%"
+              stopColor={theme.palette.primary.main}
+              stopOpacity="0"
+            />
+            <stop
+              offset="50%"
+              stopColor={theme.palette.primary.main}
+              stopOpacity="0.8"
+            />
+            <stop
+              offset="100%"
+              stopColor={theme.palette.primary.main}
+              stopOpacity="0"
+            />
+          </linearGradient>
+        </defs>
+
+        {/* GRID OVERLAY */}
+        <rect width="1600" height="1000" fill="url(#heroTechGrid)" />
+
+        {/* AMBIENT ENERGY */}
+        <ellipse
+          cx="1100"
+          cy="400"
+          rx="650"
+          ry="450"
+          fill="url(#heroRadialGlow)"
+        />
+
+        <ellipse
+          cx="250"
+          cy="750"
+          rx="450"
+          ry="350"
+          fill="url(#heroRadialGlow)"
+        />
+
+        {/* ORBITAL SYSTEM */}
+        <g
+          className="hero-orbit"
+          fill="none"
+          stroke={theme.palette.primary.main}
+        >
+          <circle cx="800" cy="500" r="330" strokeWidth="0.8" opacity="0.15" />
+          <circle
+            cx="800"
+            cy="500"
+            r="350"
+            strokeWidth="1"
+            strokeDasharray="4 15"
+            opacity="0.4"
+          />
+          <circle
+            cx="800"
+            cy="500"
+            r="375"
+            strokeWidth="1.2"
+            strokeDasharray="80 30 5 30"
+            opacity="0.3"
+          />
+
+          <circle cx="800" cy="125" r="4" fill={theme.palette.primary.main} />
+          <circle cx="1175" cy="500" r="3" fill={theme.palette.primary.main} />
+          <circle cx="425" cy="500" r="3" fill={theme.palette.primary.main} />
+        </g>
+
+        <g
+          className="hero-orbit-reverse"
+          fill="none"
+          stroke={theme.palette.secondary.main}
+        >
+          <circle
+            cx="800"
+            cy="500"
+            r="410"
+            strokeWidth="0.8"
+            strokeDasharray="2 18"
+            opacity="0.35"
+          />
+          <circle
+            cx="800"
+            cy="500"
+            r="430"
+            strokeWidth="0.8"
+            strokeDasharray="100 40"
+            opacity="0.2"
+          />
+        </g>
+
+        {/* CIRCUIT PATHS */}
+        <g
+          fill="none"
+          stroke="url(#heroLineGradient)"
+          strokeWidth="1.2"
+          opacity="0.65"
+        >
+          <path d="M0 180 H180 L230 230 H390 L450 170 H580" />
+          <path d="M0 240 H120 L170 290 H300" />
+          <path d="M1600 200 H1430 L1370 260 H1200 L1140 200 H1050" />
+          <path d="M1600 300 H1480 L1430 350 H1310" />
+          <path d="M0 780 H150 L210 720 H350 L400 770 H520" />
+          <path d="M1600 750 H1450 L1390 690 H1240 L1180 750 H1080" />
+          <path d="M700 0 V100 L750 150 V250" />
+          <path d="M900 1000 V900 L850 850 V750" />
+        </g>
+
+        {/* CIRCUIT NODES */}
+        <g fill={theme.palette.primary.main} className="hero-pulse">
+          <circle cx="230" cy="230" r="3" />
+          <circle cx="450" cy="170" r="3" />
+          <circle cx="1370" cy="260" r="3" />
+          <circle cx="1430" cy="350" r="3" />
+          <circle cx="210" cy="720" r="3" />
+          <circle cx="1390" cy="690" r="3" />
+          <circle cx="750" cy="150" r="3" />
+          <circle cx="850" cy="850" r="3" />
+        </g>
+
+        {/* CROSSHAIR TARGETS */}
+        <g
+          fill="none"
+          stroke={theme.palette.primary.main}
+          strokeWidth="1"
+          opacity="0.45"
+        >
+          <circle cx="180" cy="420" r="24" />
+          <circle cx="180" cy="420" r="12" />
+          <path d="M180 385 V405 M180 435 V455 M145 420 H165 M195 420 H215" />
+
+          <circle cx="1400" cy="560" r="28" />
+          <circle cx="1400" cy="560" r="13" />
+          <path d="M1400 520 V545 M1400 575 V600 M1360 560 H1385 M1415 560 H1440" />
+        </g>
+
+        {/* TECHNICAL DECORATIONS */}
+        <g
+          fill={theme.palette.primary.main}
+          fontFamily="monospace"
+          fontSize="10"
+          letterSpacing="3"
+          opacity="0.5"
+        >
+          <text x="80" y="390">
+            SYS.01 / ACTIVE
+          </text>
+          <text x="1320" y="470">
+            CORE / 2026
+          </text>
+          <text x="80" y="850">
+            TECHNOLOGY_NODE
+          </text>
+          <text x="1320" y="830">
+            CONNECTED_
+          </text>
+        </g>
+
+        {/* CORNER MARKERS */}
+        <g
+          fill="none"
+          stroke={theme.palette.primary.main}
+          strokeWidth="2"
+          opacity="0.55"
+        >
+          <path d="M35 35 H100 M35 35 V100" />
+          <path d="M1565 35 H1500 M1565 35 V100" />
+          <path d="M35 965 H100 M35 965 V900" />
+          <path d="M1565 965 H1500 M1565 965 V900" />
+        </g>
+      </Box>
 
       {/* SMOKE BACKGROUND */}
       <Box
@@ -225,8 +550,8 @@ export default function Hero() {
                     xs: "3.2rem",
                     sm: "4.4rem",
                     md: "4.5rem",
-                    lg: "6rem",
-                    xl: "7rem",
+                    lg: "5rem",
+                    xl: "5rem",
                   },
                   fontWeight: 900,
                   lineHeight: 0.88,
@@ -248,8 +573,8 @@ export default function Hero() {
                     xs: "3.2rem",
                     sm: "4.4rem",
                     md: "4.5rem",
-                    lg: "6rem",
-                    xl: "7rem",
+                    lg: "5rem",
+                    xl: "5rem",
                   },
                   fontWeight: 900,
                   lineHeight: 1.05,
@@ -671,7 +996,7 @@ export default function Hero() {
           transform: "skewY(-1.5deg)",
           transformOrigin: "left center",
           zIndex: 2,
-          mt: { xs: 8, md: 30 },
+          mt: { xs: 8, md: 12 },
           overflow: "hidden",
         }}
       >
@@ -716,20 +1041,29 @@ export default function Hero() {
           mt: 3,
           position: "relative",
           zIndex: 1,
+          animation: `${floatDown} 2s ease-in-out infinite`,
         }}
       >
         <Button
           component="a"
           href="#about"
           color="inherit"
-          endIcon={<KeyboardArrowDownRounded />}
+          endIcon={
+            <KeyboardArrowDownRounded
+              sx={{
+                animation: `${arrowBounce} 1s ease-in-out infinite`,
+              }}
+            />
+          }
           sx={{
             color: theme.palette.text.secondary,
             fontSize: "0.75rem",
             letterSpacing: 1.5,
             textTransform: "uppercase",
+            transition: "color 0.3s ease",
             "&:hover": {
               color: theme.palette.primary.main,
+              backgroundColor: "transparent",
             },
           }}
         >

@@ -34,7 +34,9 @@ export default function About() {
       id="about"
       sx={{
         position: "relative",
+
         py: { xs: 10, md: 5 },
+        pt: { xs: 10, md: 10 },
         overflow: "hidden",
       }}
     >

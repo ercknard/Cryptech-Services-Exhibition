@@ -63,7 +63,31 @@ const Footer: React.FC = () => {
           position: "relative",
           mt: { xs: 8, md: 12 },
           overflow: "hidden",
-          borderTop: `1px solid ${theme.palette.divider}`,
+          borderTop: `1px solid ${alpha(theme.palette.primary.main, 0.4)}`,
+          boxShadow: `
+      0 -1px 0 ${alpha(theme.palette.secondary.main, 0.2)},
+      0 -12px 40px ${alpha(theme.palette.primary.main, 0.1)}
+    `,
+
+          "&::before": {
+            content: '""',
+            position: "absolute",
+            top: 0,
+            left: "8%",
+            width: "84%",
+            height: "1px",
+            background: `linear-gradient(
+        90deg,
+        transparent,
+        ${theme.palette.primary.main},
+        ${theme.palette.secondary.main},
+        ${theme.palette.primary.main},
+        transparent
+      )`,
+            boxShadow: `0 0 14px ${alpha(theme.palette.primary.main, 0.75)}`,
+            pointerEvents: "none",
+            zIndex: 2,
+          },
         }}
       >
         <Container maxWidth="lg">
