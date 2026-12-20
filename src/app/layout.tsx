@@ -6,9 +6,9 @@ import AOScall from "@/components/Aos";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "CRYPTECH SERVICES | Exhibition",
+  title: "Joshua Manese",
   description:
-    "Cryptech Services exhibition presents a comprehensive showcase of its diverse projects, highlighting innovations in cryptocurrency, gaming, and blockchain technology.",
+    "Joshua Manese is a passionate developer and designer specializing in creating innovative digital solutions.",
 };
 
 export default function RootLayout({
