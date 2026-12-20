@@ -64,7 +64,7 @@ export const darkTheme = createTheme({
     },
     text: {
       primary: "#cbe3ff",
-      secondary: "#404960",
+      secondary: "#c6c6cc",
     },
   },
   typography: {

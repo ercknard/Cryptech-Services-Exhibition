@@ -10,6 +10,8 @@ import Footer from "@/sections/Footer";
 import CtCustomSection from "@/ctlayouts/CtCustomSection";
 import ScrollToTopButton from "@/components/ScrolltoTop";
 import { useTheme } from "@mui/material/styles";
+import About from "@/sections/About";
+import Contact from "@/sections/Contact";
 
 export default function Home() {
   const theme = useTheme(); // Get the current theme
@@ -27,17 +29,11 @@ export default function Home() {
         <div className="hero">
           <Hero />
         </div>
-        <News />
+        <About />
         <CtCustomSection className="!pb-8 !mt-8">
-          <Games />
-        </CtCustomSection>
-        <div className="projects !pb-8">
           <Projects />
-        </div>
-        <CtCustomSection className="!pb-8">
-          <Team />
         </CtCustomSection>
-        <Feeds />
+        <Contact />
         <Footer />
       </main>
     </CtThemeLayout>

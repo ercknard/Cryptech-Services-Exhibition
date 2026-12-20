@@ -5,8 +5,8 @@ import { BoxProps } from "@mui/material";
 const CtCustomFooterBox = styled(Box)<BoxProps>(({ theme }) => ({
   background:
     theme.palette.mode === "dark"
-      ? "#12192b" // Dark mode
-      : "#fbfdff", // Light mode
+      ? "#1a3150" // Dark mode
+      : "#dcebfd", // Light mode
 }));
 
 export default CtCustomFooterBox;
