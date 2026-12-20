@@ -633,7 +633,7 @@ export default function Hero() {
                   textTransform: "uppercase",
                 }}
               >
-                JOSHUA Pineda
+                JOSHUA PINEDA
               </Typography>
 
               <Typography
