@@ -127,14 +127,15 @@ export default function Hero() {
         aria-hidden="true"
         sx={{
           position: "absolute",
-          inset: 0,
-          width: "100vw",
+          top: 0,
+          left: 0,
+          width: "100%",
           height: "auto",
           paddingTop: "64px",
           zIndex: -3,
-          opacity: isDark ? 0.2 : 0.4,
+          opacity: isDark ? 0.8 : 0.4,
           pointerEvents: "none",
-          overflow: "visible",
+          overflow: "hidden",
 
           "& .hero-orbit": {
             transformOrigin: "800px 500px",
@@ -170,9 +171,15 @@ export default function Hero() {
           },
 
           "@keyframes heroScan": {
-            "0%, 100%": { transform: "translateY(-120px)", opacity: 0 },
+            "0%, 100%": {
+              transform: "translateY(-120px)",
+              opacity: 0,
+            },
             "20%, 80%": { opacity: 0.45 },
-            "50%": { transform: "translateY(1000px)", opacity: 0 },
+            "50%": {
+              transform: "translateY(1000px)",
+              opacity: 0,
+            },
           },
 
           "@media (prefers-reduced-motion: reduce)": {
@@ -259,158 +266,203 @@ export default function Hero() {
               stopOpacity="0"
             />
           </linearGradient>
+
+          {/* TOP TO BOTTOM FADE */}
+          <linearGradient id="heroVerticalFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="white" stopOpacity="1" />
+            <stop offset="35%" stopColor="white" stopOpacity="0.85" />
+            <stop offset="65%" stopColor="white" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+
+          {/* FADE MASK */}
+          <mask id="heroFadeMask">
+            <rect
+              x="0"
+              y="0"
+              width="1600"
+              height="1000"
+              fill="url(#heroVerticalFade)"
+            />
+          </mask>
         </defs>
 
-        {/* GRID OVERLAY */}
-        <rect width="1600" height="1000" fill="url(#heroTechGrid)" />
+        {/* ALL BACKGROUND ELEMENTS FADE TO TRANSPARENT */}
+        <g mask="url(#heroFadeMask)">
+          {/* GRID OVERLAY */}
+          <rect width="1600" height="1000" fill="url(#heroTechGrid)" />
 
-        {/* AMBIENT ENERGY */}
-        <ellipse
-          cx="1100"
-          cy="400"
-          rx="650"
-          ry="450"
-          fill="url(#heroRadialGlow)"
-        />
-
-        <ellipse
-          cx="250"
-          cy="750"
-          rx="450"
-          ry="350"
-          fill="url(#heroRadialGlow)"
-        />
-
-        {/* ORBITAL SYSTEM */}
-        <g
-          className="hero-orbit"
-          fill="none"
-          stroke={theme.palette.primary.main}
-        >
-          <circle cx="800" cy="500" r="330" strokeWidth="0.8" opacity="0.15" />
-          <circle
-            cx="800"
-            cy="500"
-            r="350"
-            strokeWidth="1"
-            strokeDasharray="4 15"
-            opacity="0.4"
+          {/* AMBIENT ENERGY */}
+          <ellipse
+            cx="1100"
+            cy="400"
+            rx="650"
+            ry="450"
+            fill="url(#heroRadialGlow)"
           />
-          <circle
-            cx="800"
-            cy="500"
-            r="375"
+
+          <ellipse
+            cx="250"
+            cy="750"
+            rx="450"
+            ry="350"
+            fill="url(#heroRadialGlow)"
+          />
+
+          {/* ORBITAL SYSTEM */}
+          <g
+            className="hero-orbit"
+            fill="none"
+            stroke={theme.palette.primary.main}
+          >
+            <circle
+              cx="800"
+              cy="500"
+              r="330"
+              strokeWidth="0.8"
+              opacity="0.15"
+            />
+
+            <circle
+              cx="800"
+              cy="500"
+              r="350"
+              strokeWidth="1"
+              strokeDasharray="4 15"
+              opacity="0.4"
+            />
+
+            <circle
+              cx="800"
+              cy="500"
+              r="375"
+              strokeWidth="1.2"
+              strokeDasharray="80 30 5 30"
+              opacity="0.3"
+            />
+
+            <circle cx="800" cy="125" r="4" fill={theme.palette.primary.main} />
+
+            <circle
+              cx="1175"
+              cy="500"
+              r="3"
+              fill={theme.palette.primary.main}
+            />
+
+            <circle cx="425" cy="500" r="3" fill={theme.palette.primary.main} />
+          </g>
+
+          {/* SECONDARY ORBITAL SYSTEM */}
+          <g
+            className="hero-orbit-reverse"
+            fill="none"
+            stroke={theme.palette.secondary.main}
+          >
+            <circle
+              cx="800"
+              cy="500"
+              r="410"
+              strokeWidth="0.8"
+              strokeDasharray="2 18"
+              opacity="0.35"
+            />
+
+            <circle
+              cx="800"
+              cy="500"
+              r="430"
+              strokeWidth="0.8"
+              strokeDasharray="100 40"
+              opacity="0.2"
+            />
+          </g>
+
+          {/* CIRCUIT PATHS */}
+          <g
+            fill="none"
+            stroke="url(#heroLineGradient)"
             strokeWidth="1.2"
-            strokeDasharray="80 30 5 30"
-            opacity="0.3"
-          />
+            opacity="0.65"
+          >
+            <path d="M0 180 H180 L230 230 H390 L450 170 H580" />
+            <path d="M0 240 H120 L170 290 H300" />
 
-          <circle cx="800" cy="125" r="4" fill={theme.palette.primary.main} />
-          <circle cx="1175" cy="500" r="3" fill={theme.palette.primary.main} />
-          <circle cx="425" cy="500" r="3" fill={theme.palette.primary.main} />
-        </g>
+            <path d="M1600 200 H1430 L1370 260 H1200 L1140 200 H1050" />
+            <path d="M1600 300 H1480 L1430 350 H1310" />
 
-        <g
-          className="hero-orbit-reverse"
-          fill="none"
-          stroke={theme.palette.secondary.main}
-        >
-          <circle
-            cx="800"
-            cy="500"
-            r="410"
-            strokeWidth="0.8"
-            strokeDasharray="2 18"
-            opacity="0.35"
-          />
-          <circle
-            cx="800"
-            cy="500"
-            r="430"
-            strokeWidth="0.8"
-            strokeDasharray="100 40"
-            opacity="0.2"
-          />
-        </g>
+            <path d="M0 780 H150 L210 720 H350 L400 770 H520" />
+            <path d="M1600 750 H1450 L1390 690 H1240 L1180 750 H1080" />
 
-        {/* CIRCUIT PATHS */}
-        <g
-          fill="none"
-          stroke="url(#heroLineGradient)"
-          strokeWidth="1.2"
-          opacity="0.65"
-        >
-          <path d="M0 180 H180 L230 230 H390 L450 170 H580" />
-          <path d="M0 240 H120 L170 290 H300" />
-          <path d="M1600 200 H1430 L1370 260 H1200 L1140 200 H1050" />
-          <path d="M1600 300 H1480 L1430 350 H1310" />
-          <path d="M0 780 H150 L210 720 H350 L400 770 H520" />
-          <path d="M1600 750 H1450 L1390 690 H1240 L1180 750 H1080" />
-          <path d="M700 0 V100 L750 150 V250" />
-          <path d="M900 1000 V900 L850 850 V750" />
-        </g>
+            <path d="M700 0 V100 L750 150 V250" />
+            <path d="M900 1000 V900 L850 850 V750" />
+          </g>
 
-        {/* CIRCUIT NODES */}
-        <g fill={theme.palette.primary.main} className="hero-pulse">
-          <circle cx="230" cy="230" r="3" />
-          <circle cx="450" cy="170" r="3" />
-          <circle cx="1370" cy="260" r="3" />
-          <circle cx="1430" cy="350" r="3" />
-          <circle cx="210" cy="720" r="3" />
-          <circle cx="1390" cy="690" r="3" />
-          <circle cx="750" cy="150" r="3" />
-          <circle cx="850" cy="850" r="3" />
-        </g>
+          {/* CIRCUIT NODES */}
+          <g fill={theme.palette.primary.main} className="hero-pulse">
+            <circle cx="230" cy="230" r="3" />
+            <circle cx="450" cy="170" r="3" />
+            <circle cx="1370" cy="260" r="3" />
+            <circle cx="1430" cy="350" r="3" />
+            <circle cx="210" cy="720" r="3" />
+            <circle cx="1390" cy="690" r="3" />
+            <circle cx="750" cy="150" r="3" />
+            <circle cx="850" cy="850" r="3" />
+          </g>
 
-        {/* CROSSHAIR TARGETS */}
-        <g
-          fill="none"
-          stroke={theme.palette.primary.main}
-          strokeWidth="1"
-          opacity="0.45"
-        >
-          <circle cx="180" cy="420" r="24" />
-          <circle cx="180" cy="420" r="12" />
-          <path d="M180 385 V405 M180 435 V455 M145 420 H165 M195 420 H215" />
+          {/* CROSSHAIR TARGETS */}
+          <g
+            fill="none"
+            stroke={theme.palette.primary.main}
+            strokeWidth="1"
+            opacity="0.45"
+          >
+            <circle cx="180" cy="420" r="24" />
+            <circle cx="180" cy="420" r="12" />
+            <path d="M180 385 V405 M180 435 V455 M145 420 H165 M195 420 H215" />
 
-          <circle cx="1400" cy="560" r="28" />
-          <circle cx="1400" cy="560" r="13" />
-          <path d="M1400 520 V545 M1400 575 V600 M1360 560 H1385 M1415 560 H1440" />
-        </g>
+            <circle cx="1400" cy="560" r="28" />
+            <circle cx="1400" cy="560" r="13" />
+            <path d="M1400 520 V545 M1400 575 V600 M1360 560 H1385 M1415 560 H1440" />
+          </g>
 
-        {/* TECHNICAL DECORATIONS */}
-        <g
-          fill={theme.palette.primary.main}
-          fontFamily="monospace"
-          fontSize="10"
-          letterSpacing="3"
-          opacity="0.5"
-        >
-          <text x="80" y="390">
-            SYS.01 / ACTIVE
-          </text>
-          <text x="1320" y="470">
-            CORE / 2026
-          </text>
-          <text x="80" y="850">
-            TECHNOLOGY_NODE
-          </text>
-          <text x="1320" y="830">
-            CONNECTED_
-          </text>
-        </g>
+          {/* TECHNICAL DECORATIONS */}
+          <g
+            fill={theme.palette.primary.main}
+            fontFamily="monospace"
+            fontSize="10"
+            letterSpacing="3"
+            opacity="0.5"
+          >
+            <text x="80" y="390">
+              SYS.01 / ACTIVE
+            </text>
 
-        {/* CORNER MARKERS */}
-        <g
-          fill="none"
-          stroke={theme.palette.primary.main}
-          strokeWidth="2"
-          opacity="0.55"
-        >
-          <path d="M35 35 H100 M35 35 V100" />
-          <path d="M1565 35 H1500 M1565 35 V100" />
-          <path d="M35 965 H100 M35 965 V900" />
-          <path d="M1565 965 H1500 M1565 965 V900" />
+            <text x="1320" y="470">
+              CORE / 2026
+            </text>
+
+            <text x="80" y="850">
+              TECHNOLOGY_NODE
+            </text>
+
+            <text x="1320" y="830">
+              CONNECTED_
+            </text>
+          </g>
+
+          {/* CORNER MARKERS */}
+          <g
+            fill="none"
+            stroke={theme.palette.primary.main}
+            strokeWidth="2"
+            opacity="0.55"
+          >
+            <path d="M35 35 H100 M35 35 V100" />
+            <path d="M1565 35 H1500 M1565 35 V100" />
+            <path d="M35 965 H100 M35 965 V900" />
+            <path d="M1565 965 H1500 M1565 965 V900" />
+          </g>
         </g>
       </Box>
 
@@ -482,6 +534,28 @@ export default function Hero() {
             sx={{
               order: { xs: 2, md: 1 },
               maxWidth: 750,
+              position: "relative",
+              isolation: "isolate",
+              py: { xs: 3, md: 4 },
+              px: { xs: 2, md: 3 },
+
+              "&::before": {
+                content: '""',
+                position: "absolute",
+                zIndex: -1,
+                inset: { xs: "-20px -15px", md: "-50px -50px" },
+                pointerEvents: "none",
+                background: `
+        radial-gradient(
+          ellipse at left center,
+          ${alpha(theme.palette.background.default, isDark ? 0.94 : 0.92)} 0%,
+          ${alpha(theme.palette.background.default, isDark ? 0.82 : 0.78)} 40%,
+          ${alpha(theme.palette.background.default, isDark ? 0.45 : 0.4)} 68%,
+          transparent 100%
+        )
+      `,
+                filter: "blur(12px)",
+              },
             }}
           >
             {/* TOP LABEL */}
@@ -546,23 +620,20 @@ export default function Hero() {
               <Typography
                 component="h1"
                 sx={{
+                  fontFamily: "'Squada One', sans-serif",
                   fontSize: {
                     xs: "3.2rem",
                     sm: "4.4rem",
                     md: "4.5rem",
                     lg: "5rem",
-                    xl: "5rem",
+                    xl: "7rem",
                   },
                   fontWeight: 900,
                   lineHeight: 0.88,
-                  letterSpacing: {
-                    xs: "-3px",
-                    md: "-5px",
-                  },
                   textTransform: "uppercase",
                 }}
               >
-                JOSHUA P.
+                JOSHUA Pineda
               </Typography>
 
               <Typography
@@ -570,18 +641,15 @@ export default function Hero() {
                 sx={{
                   display: "block",
                   fontSize: {
+                    fontFamily: "'Squada One', sans-serif",
                     xs: "3.2rem",
                     sm: "4.4rem",
                     md: "4.5rem",
                     lg: "5rem",
-                    xl: "5rem",
+                    xl: "7rem",
                   },
                   fontWeight: 900,
                   lineHeight: 1.05,
-                  letterSpacing: {
-                    xs: "-3px",
-                    md: "-5px",
-                  },
                   textTransform: "uppercase",
                 }}
               >
@@ -619,10 +687,6 @@ export default function Hero() {
                     fontWeight: 900,
                     letterSpacing: { xs: 2, md: 3 },
                     textTransform: "uppercase",
-                    background: accentGradient,
-                    backgroundClip: "text",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
                   }}
                 >
                   Technology Project Manager
